@@ -1,0 +1,18 @@
+# luokelabs 下公开的仓库。公开文章只能链接这些仓库（github.com/luokelabs/<名字>）。
+# 有仓库改成公开或私有时更新这里。
+local-llm-notes
+luoke
+luoke-agent
+luoke-atlas
+luoke-contribute
+luoke-core
+luoke-ime
+luoke-internal-builds
+luoke-mail
+luoke-mem
+luoke-releases
+luoke-scan
+luoke-search
+macaq-mlx
+gemma4-31b-ane
+qwen3.5-9b-ane
