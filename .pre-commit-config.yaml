@@ -1,0 +1,11 @@
+# 克隆后跑一次：pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: luoke-research-check
+        name: luoke-research check (tools/check.py --public)
+        entry: python tools/check.py --public
+        language: python
+        additional_dependencies: ["PyYAML==6.0.2"]
+        pass_filenames: false
+        always_run: true

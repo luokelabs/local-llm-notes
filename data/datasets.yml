@@ -1,0 +1,14 @@
+# 文章用到的题集。每个题集登记来源和许可，class 决定能公开什么：
+#   public              公开题集，许可允许再分发：题目、答复可以放进 data/
+#   internal-eval-only  许可只允许内部评测（或我们自己的验证集）：只公开分数
+#   real-user           来自真实用户的数据：只公开分数
+# 文章的 front matter 用 datasets: [题集编号] 引用；没有列题集、或列了不是 public 的，
+# data/LN-NNNN/ 里的 CSV、JSON 就不能有题目、答复这类文字（检查会拦）。
+#
+# datasets:
+#   example-set:
+#     name: 某个题集
+#     source: https://example.com/dataset
+#     licence: 只许研究和评测，不许再分发原文
+#     class: internal-eval-only
+datasets: {}

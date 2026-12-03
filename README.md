@@ -1,4 +1,4 @@
-# local-llm-notes：本地模型研究笔记
+# luoke-research：本地模型研究笔记
 
 [English](README.en.md)
 
@@ -34,7 +34,8 @@
 ```
 articles/YYYY/MM/LN-NNNN-slug.zh.md   中文版
 articles/YYYY/MM/LN-NNNN-slug.en.md   英文版
-data/LN-NNNN/                         这篇的数据（CSV、JSON）和图（PNG、SVG），两种语言共用
+data/LN-NNNN/                         这篇的数据（CSV、JSON）和图表（PNG、SVG），两种语言共用
+assets/LN-NNNN/                       这篇的配图、封面、分享图（WebP、JPEG、PNG、SVG）
 data/datasets.yml                     用到的题集：来源、许可、能不能公开题目
 digests/YYYY-Www.zh.md / .en.md       每周的周报：新写、更新、被顶替的文章
 templates/                            文章模板
