@@ -1,0 +1,60 @@
+# local-llm-notes: notes on running LLMs locally
+
+[中文](README.md)
+
+We run large language models locally on Apple silicon Macs: we measure engine speed and memory, compare models, engines and settings question by question on the same test sets, and write down how we measure and evaluate. This repository is the reader-facing version: each article says what was measured, what we concluded, the data and its limits, and how you can rerun it yourself.
+
+We also publish results for third-party models, including comparisons between cloud models and local ones.
+
+## Every article
+
+- A Chinese and an English version share one id (from `LN-0001`) and are published together.
+- The body always has six sections: **Conclusions** (at most three) · **Data** (one or two tables or charts) · **Method** · **Reproduce** · **Limitations** · **Changelog**.
+- The header gives type, confidence, topics, models and hardware. Hardware is written as chip and memory only, e.g. "M3 Ultra 256 GB".
+
+The metadata values are kept identical in both versions, so they are written in Chinese. Their meaning:
+
+| Type | Meaning |
+|---|---|
+| 测量 Measurement | One experiment: what was measured, on what hardware, the numbers |
+| 对比评测 Comparison | Several models, engines or settings compared item by item on the same set |
+| 方法 Method | A method, tool or scoring rule for measuring or evaluating |
+| 复现 Reproduction | Steps you can follow to rerun something: versions, commands, data sources |
+| 结论 Finding | A quotable statement with the evidence behind it |
+| 推测 Hypothesis | A grounded but unverified guess, with how to check it |
+
+| Confidence | Meaning |
+|---|---|
+| 已证实 Confirmed | Backed by data and reproducible |
+| 初步 Preliminary | Few runs, or measured on one machine only |
+| 推测 Speculative | Not verified yet |
+
+Topics: 引擎性能 Engine performance · 模型评测 Model evaluation · 神经引擎 Neural Engine · 内存和缓存 Memory and caching · 运行时 Runtime · 并发 Concurrency · 解码 Decoding · 量化 Quantization · 评测方法 Evaluation method · 语音 Speech.
+
+**When a conclusion is overturned, the old article stays**: a new article points back to it with `supersedes`; small corrections go into the original's changelog.
+
+## Layout
+
+```
+articles/YYYY/MM/LN-NNNN-slug.zh.md   Chinese version
+articles/YYYY/MM/LN-NNNN-slug.en.md   English version
+data/LN-NNNN/                         data (CSV, JSON) and charts (PNG, SVG), shared by both languages
+data/datasets.yml                     test sets used: source, licence, whether items may be published
+digests/YYYY-Www.zh.md / .en.md       weekly digest: new, updated and superseded articles
+templates/                            article templates
+tools/check.py                        checks run before every commit and in CI
+```
+
+## Schedule
+
+New articles and the weekly digest come out on Mondays; major findings may be published at any time. A website will follow.
+
+## Data and test sets
+
+Every test set we use is registered in `data/datasets.yml` with its source and licence. For sets licensed for internal evaluation only, and for data from real users, we publish scores only, never the items or the answers.
+
+## Licence
+
+All rights reserved. Reading on GitHub needs no permission; any use, copying or redistribution needs written authorisation from luokelabs. See [LICENSE](LICENSE).
+
+Found a mistake or want to discuss something? Please open an issue.
