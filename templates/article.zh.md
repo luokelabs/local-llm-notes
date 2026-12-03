@@ -11,6 +11,9 @@ hardware: M3 Ultra 256 GB         # 只写芯片和内存；几台机器写成�
 sources: []                       # 只放公开能打开的 https 链接
 supersedes: []                    # 这篇顶替的旧文章
 datasets: []                      # data/datasets.yml 里的题集编号
+# cover: ../../../assets/LN-NNNN/cover.webp  # 可选：列表卡片的封面，16:9，图上不带标题字
+# hero: ../../../assets/LN-NNNN/hero.webp    # 可选：文章页最上面的头图，可以带标题；不填就用 cover
+# og: ../../../assets/LN-NNNN/og.png         # 可选：分享卡片，1200×630；不填就用 cover
 lang: zh
 summary: 一句话摘要
 ---
@@ -25,7 +28,7 @@ summary: 一句话摘要
 |---|---|---|
 | 例子 | 0 | 0 |
 
-数据文件放 `data/LN-NNNN/`，两种语言共用。表里的数字中英文两版要一模一样（检查会逐个核对）。
+数据文件放 `data/LN-NNNN/`，两种语言共用。配图放 `assets/LN-NNNN/`，正文里用相对路径引用（从这篇文章出发是 `../../../assets/LN-NNNN/文件名`），写成 Markdown 的图片语法；英文版要用不同的图时，文件名加 `-en` 后缀。表里的数字中英文两版要一模一样（检查会逐个核对）。
 
 ## 怎么测的
 

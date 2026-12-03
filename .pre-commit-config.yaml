@@ -2,8 +2,8 @@
 repos:
   - repo: local
     hooks:
-      - id: local-llm-notes-check
-        name: local-llm-notes check (tools/check.py --public)
+      - id: luoke-research-check
+        name: luoke-research check (tools/check.py --public)
         entry: python tools/check.py --public
         language: python
         additional_dependencies: ["PyYAML==6.0.2"]

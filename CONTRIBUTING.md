@@ -9,8 +9,8 @@
 ## 第一次
 
 ```
-git clone https://github.com/luokelabs/local-llm-notes
-cd local-llm-notes
+git clone https://github.com/luokelabs/luoke-research
+cd luoke-research
 pip install pre-commit
 pre-commit install          # 之后每次 git commit 先跑 tools/check.py --public
 pre-commit run --all-files  # 想先整体查一遍时
@@ -27,13 +27,21 @@ pre-commit run --all-files  # 想先整体查一遍时
   - 中文：`## 结论`、`## 数据`、`## 怎么测的`、`## 怎么复现`、`## 局限`、`## 变更记录`
   - 英文：`## Conclusions`、`## Data`、`## Method`、`## Reproduce`、`## Limitations`、`## Changelog`
 - 两版的表一样多、形状一样，表里的数字逐个相同（千分位的逗号不算）。
-- 数据和图放 `data/LN-NNNN/`（CSV、JSON、PNG、SVG、MD），两种语言共用。单个文件 5 MB 以内，PNG 2 MB，SVG 1 MB。
+- 数据和图表放 `data/LN-NNNN/`（CSV、JSON、PNG、SVG、MD），两种语言共用。单个文件 5 MB 以内，PNG 2 MB，SVG 1 MB。
+- 配图、封面放 `assets/LN-NNNN/`：只收 WebP、JPEG、PNG、SVG，每张 2 MB 以内；WebP、JPEG 只能放在这里。正文里用相对路径引用（从文章出发是 `../../../assets/LN-NNNN/文件名`），不能引别的文章的图。中英两版可以共用一张图；英文版另用一张时，文件名在扩展名前加 `-en`（`cover.webp` → `cover-en.webp`）。
+- 图片字段（都可选，写相对文章的路径，文件要在这篇的 `assets/LN-NNNN/` 里）：
+  - `cover`：列表卡片的封面，16:9，图上不带标题字；
+  - `hero`：文章页最上面的头图，可以带标题；不填时网站用 `cover`；
+  - `og`：分享卡片，1200×630；不填时网站用 `cover`。
+  - 两版要么都写、要么都不写；英文版的值和中文版一样，或者是它的 `-en` 版本。
+  - PNG、JPEG、WebP 的尺寸会读出来：`cover` 不是约 16:9、`og` 不是 1200×630 时只提醒，不拦。
 - 用到的题集写进 `datasets:`，并在 `data/datasets.yml` 登记来源、许可和类别。
 - 结论被推翻时不删旧文章：新写一篇，`supersedes` 指回旧的。小的更正改原文，在「变更记录」里写一行，并改 `updated`。
 
 ## 检查查什么（`tools/check.py --public`）
 
 - 路径、字段齐全、取值在范围里、日期和目录一致、编号不重复也不复用、六段齐全。
+- 图片字段和正文里的图指向这篇自己 `assets/LN-NNNN/`（图表也可以在 `data/LN-NNNN/`）里存在的文件。
 - 中英文两版都在，元数据一致，表的数字一致。
 - 硬件只能写「芯片 内存」，如 `M3 Ultra 256 GB`、`M2 16 GB`（只用云端接口时写 `cloud`）。
 - 不能有本机路径；不能有内部编号；不能有机器名、主机名、用户名、内部会话名（按 `tools/denylist.sha256` 里加盐的哈希比对，看不出是哪些词）。
@@ -45,4 +53,4 @@ pre-commit run --all-files  # 想先整体查一遍时
 
 Articles here are written and reviewed by luokelabs; outside contributions are not accepted for now. Please open an issue for mistakes or questions.
 
-Format: every article has `articles/YYYY/MM/LN-NNNN-slug.zh.md` and `.en.md`, committed together, with identical front matter except `lang`, `title` and `summary`, and six sections (Conclusions, Data, Method, Reproduce, Limitations, Changelog). Tables must contain the same numbers in both versions. Data and charts live in `data/LN-NNNN/`. Run `pip install pre-commit && pre-commit install` once; every commit then runs `python tools/check.py --public`, and CI runs it again.
+Format: every article has `articles/YYYY/MM/LN-NNNN-slug.zh.md` and `.en.md`, committed together, with identical front matter except `lang`, `title` and `summary`, and six sections (Conclusions, Data, Method, Reproduce, Limitations, Changelog). Tables must contain the same numbers in both versions. Data and charts live in `data/LN-NNNN/`; images live in `assets/LN-NNNN/` (WebP, JPEG, PNG, SVG, 2 MB each), referenced by relative path, with optional `cover` (16:9), `hero` and `og` (1200x630) front-matter fields; an English-only image gets an `-en` suffix. Run `pip install pre-commit && pre-commit install` once; every commit then runs `python tools/check.py --public`, and CI runs it again.

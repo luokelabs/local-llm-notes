@@ -71,7 +71,12 @@ ARTICLE_KEYS = (
     "id", "title", "date", "updated", "type", "confidence", "topics", "models",
     "hardware", "sources", "supersedes", "lang", "summary",
 )
-ARTICLE_OPTIONAL = ("datasets",)
+ARTICLE_OPTIONAL = ("datasets", "cover", "hero", "og")
+# Article images: paths relative to the article, inside assets/LN-NNNN/ of the same article.
+#   cover  16:9 card image for lists, no title text on it
+#   hero   image at the top of the article (the site falls back to cover)
+#   og     1200x630 share image (the site falls back to cover)
+IMAGE_FIELDS = ("cover", "hero", "og")
 ARTICLE_LISTS = ("topics", "models", "sources", "supersedes", "datasets")
 ARTICLE_SECTIONS = {
     "zh": ("结论", "数据", "怎么测的", "怎么复现", "局限", "变更记录"),
@@ -99,6 +104,10 @@ DATA_EXT_PRIVATE = DATA_EXT_PUBLIC | {".txt", ".log"}
 OTHER_EXT = {".md", ".yml", ".yaml", ".py", ".txt", ".sha256", ".json", ".csv", ".png", ".svg"}
 OTHER_NAMES = {"LICENSE", ".gitignore", ".gitkeep", ".gitattributes"}
 SIZE_LIMIT = {".png": 2 * MB, ".svg": 1 * MB, ".md": 1 * MB}
+IMAGE_EXT = {".webp", ".jpg", ".jpeg", ".png", ".svg"}
+IMAGE_LIMIT = 2 * MB  # per file in assets/
+COVER_RATIO = 16 / 9
+OG_SIZE = (1200, 630)
 SIZE_DEFAULT = 5 * MB
 TEXT_EXT = {".md", ".csv", ".json", ".svg", ".yml", ".yaml", ".txt", ".log", ".py", ".sha256", ""}
 
@@ -363,11 +372,15 @@ class Checker:
         self.root = Path(root)
         self.mode = mode
         self.problems = []
+        self.warnings = []
         self.files = list_files(self.root)
         self.texts = {}
 
     def add(self, path, line, message):
         self.problems.append(Problem(path, line, message))
+
+    def warn(self, path, line, message):
+        self.warnings.append(Problem(path, line, message))
 
     def text(self, rel):
         if rel not in self.texts:
@@ -386,7 +399,9 @@ class Checker:
             path = self.root / rel
             name = path.name
             ext = path.suffix.lower() if name not in OTHER_NAMES else ""
-            if rel.startswith(data_dir):
+            if self.mode == "public" and rel.startswith("assets/"):
+                ok = ext in IMAGE_EXT or name == ".gitkeep"
+            elif rel.startswith(data_dir):
                 ok = ext in data_ext or (self.mode == "public" and rel == "data/datasets.yml") \
                     or name == ".gitkeep"
             else:
@@ -395,6 +410,8 @@ class Checker:
                 self.add(rel, 0, "file type not allowed here")
             size = path.stat().st_size
             limit = SIZE_LIMIT.get(ext, SIZE_DEFAULT)
+            if self.mode == "public" and rel.startswith("assets/"):
+                limit = IMAGE_LIMIT
             if size > limit:
                 self.add(rel, 0, "file is %.1f MB, limit %.1f MB; keep it on the machine "
                                  "that produced it and note where it is" % (size / MB, limit / MB))
@@ -680,6 +697,7 @@ class Checker:
                 if datasets is not None and d not in datasets:
                     self.add(rel, line_of("datasets"), "dataset %r is not in data/datasets.yml" % d)
             self.check_hardware(rel, meta, line_of)
+            self.check_images(rel, ident, meta, body, first, line_of)
             self.check_sections(rel, body, first, ARTICLE_SECTIONS[lang])
             slot = articles.setdefault(ident, {})
             if lang in slot:
@@ -714,6 +732,7 @@ class Checker:
                     self.add(rel, 0, "missing the other language: %s" % other)
 
         self.check_data(articles, datasets)
+        self.check_assets(articles)
         self.check_leaks(deny, public_repos)
 
     def check_hardware(self, rel, meta, line_of):
@@ -729,6 +748,72 @@ class Checker:
                          "hardware must be '<chip> <N> GB' such as 'M3 Ultra 256 GB' "
                          "(or 'cloud'), got %r" % (item,))
 
+    def asset_problem(self, article_rel, ident, target):
+        """Why target (relative to the article) is not a valid image of this article, or None."""
+        dest = ((self.root / article_rel).parent / target).resolve()
+        try:
+            inside = dest.relative_to(self.root.resolve()).as_posix()
+        except ValueError:
+            return "is outside the repository"
+        if not inside.startswith("assets/%s/" % ident):
+            return "must be inside assets/%s/" % ident
+        if Path(inside).suffix.lower() not in IMAGE_EXT:
+            return "must be one of %s" % ", ".join(sorted(IMAGE_EXT))
+        if not dest.is_file():
+            return "does not exist"
+        return None
+
+    def check_images(self, rel, ident, meta, body, first, line_of):
+        for key in IMAGE_FIELDS:
+            value = meta.get(key)
+            if value is None:
+                continue
+            if not isinstance(value, str) or not value.strip() or re.match(r"^[a-z][a-z0-9+.-]*:|^/", value, re.I):
+                self.add(rel, line_of(key), "%s must be a path relative to the article, e.g. "
+                                            "../../../assets/%s/cover.webp" % (key, ident))
+                continue
+            why = self.asset_problem(rel, ident, value)
+            if why:
+                self.add(rel, line_of(key), "%s %s %s" % (key, value, why))
+                continue
+            size = image_size((self.root / rel).parent / value)
+            if size is None:
+                continue
+            w, h = size
+            if key == "cover" and (h == 0 or abs(w / h - COVER_RATIO) > COVER_RATIO * 0.02):
+                self.warn(rel, line_of(key), "cover %s is %dx%d, not about 16:9" % (value, w, h))
+            if key == "og" and (w, h) != OG_SIZE:
+                self.warn(rel, line_of(key), "og %s is %dx%d, expected %dx%d" % ((value, w, h) + OG_SIZE))
+        lines = body.split("\n")
+        for i, line in enumerate(lines):
+            for m in MD_LINK.finditer(line):
+                target = m.group(1)
+                if not m.group(0).startswith("!") or re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
+                    continue
+                dest = ((self.root / rel).parent / target).resolve()
+                try:
+                    inside = dest.relative_to(self.root.resolve()).as_posix()
+                except ValueError:
+                    inside = ""
+                if not (inside.startswith("assets/%s/" % ident) or inside.startswith("data/%s/" % ident)):
+                    self.add(rel, first + i, "image %s must be in assets/%s/ (or a chart in data/%s/)"
+                             % (target, ident, ident))
+
+    def check_assets(self, articles):
+        for rel in self.files:
+            if not rel.startswith("assets/") or rel.endswith("/.gitkeep"):
+                continue
+            parts = rel.split("/")
+            if len(parts) < 3 or not ARTICLE_ID.match(parts[1]):
+                self.add(rel, 0, "article images go in assets/LN-NNNN/")
+                continue
+            if parts[1] not in articles:
+                self.add(rel, 0, "assets/%s has no article %s" % (parts[1], parts[1]))
+            if rel.lower().endswith(".svg"):
+                text = self.text(rel) or ""
+                if re.search(r"(?i)<script|\son[a-z]+\s*=|javascript:", text):
+                    self.add(rel, 0, "SVG must not contain scripts or event handlers")
+
     def check_pair(self, ident, versions):
         if set(versions) != {"zh", "en"}:
             have = sorted(versions)
@@ -742,6 +827,15 @@ class Checker:
             self.add(erel, 0, "slug differs from the zh version (%s vs %s)" % (eslug, zslug))
         for key in sorted(set(zmeta) | set(emeta)):
             if key in PER_LANGUAGE:
+                continue
+            if key in IMAGE_FIELDS:
+                z, e = zmeta.get(key), emeta.get(key)
+                if (z is None) != (e is None):
+                    self.add(erel, 0, "%s is set in only one language; set it in both (they may "
+                                      "share the image)" % key)
+                elif isinstance(z, str) and isinstance(e, str) and e != z and e != english_variant(z):
+                    self.add(erel, 0, "%s must be the zh image (%s) or its -en variant (%s), got %s"
+                             % (key, z, english_variant(z), e))
                 continue
             if zmeta.get(key) != emeta.get(key):
                 self.add(erel, 0, "%s differs between zh and en: %r vs %r"
@@ -941,6 +1035,54 @@ def check(root, mode):
     return Checker(root, mode).run()
 
 
+def check_with_warnings(root, mode):
+    """Like check(), but return (problems, warnings). Warnings do not fail the check."""
+    checker = Checker(root, mode)
+    return checker.run(), checker.warnings
+
+
+def english_variant(path):
+    """assets/LN-0001/cover.webp -> assets/LN-0001/cover-en.webp"""
+    p = Path(path)
+    return p.with_name(p.stem + "-en" + p.suffix).as_posix()
+
+
+def image_size(path):
+    """(width, height) from a PNG, JPEG or WebP header, or None."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(64 * 1024)
+    except OSError:
+        return None
+    if head[:8] == b"\x89PNG\r\n\x1a\n" and head[12:16] == b"IHDR":
+        return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        kind = head[12:16]
+        if kind == b"VP8X" and len(head) >= 30:
+            return (int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1)
+        if kind == b"VP8L" and len(head) >= 25 and head[20] == 0x2F:
+            bits = int.from_bytes(head[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if kind == b"VP8 " and len(head) >= 30 and head[23:26] == b"\x9d\x01\x2a":
+            return (int.from_bytes(head[26:28], "little") & 0x3FFF,
+                    int.from_bytes(head[28:30], "little") & 0x3FFF)
+        return None
+    if head[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(head):
+            if head[i] != 0xFF:
+                return None
+            marker = head[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            length = int.from_bytes(head[i + 2:i + 4], "big")
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(head[i + 7:i + 9], "big"), int.from_bytes(head[i + 5:i + 7], "big")
+            i += 2 + length
+    return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     group = parser.add_mutually_exclusive_group(required=True)
@@ -952,7 +1094,9 @@ def main(argv=None):
                         help="repository root (default: the repository this file is in)")
     parser.add_argument("files", nargs="*", help="ignored; the whole repository is always checked")
     args = parser.parse_args(argv)
-    problems = check(args.root, args.mode)
+    problems, warnings = check_with_warnings(args.root, args.mode)
+    for w in warnings:
+        print("warning: %s" % w)
     for p in problems:
         print(p)
     if problems:

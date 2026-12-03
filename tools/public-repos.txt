@@ -1,6 +1,7 @@
 # luokelabs 下公开的仓库。公开文章只能链接这些仓库（github.com/luokelabs/<名字>）。
 # 有仓库改成公开或私有时更新这里。
-local-llm-notes
+# 私有仓库（包括内部记录仓库）一律不列：不在这里的都当私有。
+luoke-research
 luoke
 luoke-agent
 luoke-atlas

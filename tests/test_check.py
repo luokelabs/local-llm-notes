@@ -313,7 +313,7 @@ class PrivateTests(Base):
         self.assertClean("private")
 
 
-class PublicTests(Base):
+class PublicBase(Base):
     def setUp(self):
         super().setUp()
         lines = ["salt " + SALT,
@@ -321,7 +321,7 @@ class PublicTests(Base):
                  "prefix " + check.deny_hash(SALT, "qx"),
                  "word %s %s" % (check.deny_hash(SALT, "widget"), check.deny_hash(SALT, "acme"))]
         write(self.root, "tools/denylist.sha256", "\n".join(lines) + "\n")
-        write(self.root, "tools/public-repos.txt", "local-llm-notes\nopen-thing\n")
+        write(self.root, "tools/public-repos.txt", "luoke-research\nopen-thing\n")
         write(self.root, "README.md", "# notes\n")
         self.datasets("public")
         self.article()
@@ -341,6 +341,9 @@ class PublicTests(Base):
             write(self.root, base + ".en.md", en or ARTICLE_EN.format(confidence=confidence,
                                                                        dataset=dataset))
 
+
+
+class PublicTests(PublicBase):
     def test_good_repository_passes(self):
         write(self.root, "digests/2026-W50.zh.md", "# 周报\n")
         write(self.root, "digests/2026-W50.en.md", "# Weekly\n")
@@ -475,6 +478,142 @@ class PublicTests(Base):
         self.assertProblem("public", "supersedes LN-0042, which does not exist")
 
 
+def png(w, h):
+    return (b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\x0dIHDR" + w.to_bytes(4, "big")
+            + h.to_bytes(4, "big") + b"\x08\x02\x00\x00\x00" + b"\x00" * 4)
+
+
+def webp(w, h, kind="VP8X"):
+    head = b"RIFF" + b"\x00" * 4 + b"WEBP"
+    if kind == "VP8X":
+        return head + b"VP8X" + (10).to_bytes(4, "little") + b"\x00" * 4 + \
+            (w - 1).to_bytes(3, "little") + (h - 1).to_bytes(3, "little")
+    if kind == "VP8L":
+        return head + b"VP8L" + b"\x00" * 4 + b"\x2f" + ((w - 1) | (h - 1) << 14).to_bytes(4, "little")
+    return head + b"VP8 " + b"\x00" * 4 + b"\x00" * 3 + b"\x9d\x01\x2a" + \
+        w.to_bytes(2, "little") + h.to_bytes(2, "little")
+
+
+def jpeg(w, h):
+    return (b"\xff\xd8" + b"\xff\xe0" + (16).to_bytes(2, "big") + b"JFIF\x00" + b"\x00" * 9
+            + b"\xff\xc0" + (17).to_bytes(2, "big") + b"\x08" + h.to_bytes(2, "big") + w.to_bytes(2, "big")
+            + b"\x03" + b"\x00" * 9 + b"\xff\xd9")
+
+
+ASSETS = "../../../assets/LN-0001/"
+
+
+class ImageTests(PublicBase):
+    def setUp(self):
+        super().setUp()
+        write(self.root, "assets/LN-0001/cover.webp", webp(1600, 900))
+        write(self.root, "assets/LN-0001/og.png", png(1200, 630))
+        write(self.root, "assets/LN-0001/fig.jpg", jpeg(800, 600))
+
+    def front(self, zh_extra, en_extra=None):
+        for lang, extra in (("zh", zh_extra), ("en", zh_extra if en_extra is None else en_extra)):
+            path = self.root / ("articles/2026/12/LN-0001-long-prompts.%s.md" % lang)
+            text = path.read_text(encoding="utf-8")
+            path.write_text(text.replace("lang: %s\n" % lang, extra + "lang: %s\n" % lang), encoding="utf-8")
+
+    def body(self, line):
+        for lang, heading in (("zh", "## 数据\n"), ("en", "## Data\n")):
+            path = self.root / ("articles/2026/12/LN-0001-long-prompts.%s.md" % lang)
+            text = path.read_text(encoding="utf-8")
+            path.write_text(text.replace(heading, heading + line + "\n\n"), encoding="utf-8")
+
+    def test_cover_hero_og_pass(self):
+        self.front("cover: %scover.webp\nhero: %sfig.jpg\nog: %sog.png\n" % (ASSETS, ASSETS, ASSETS))
+        problems, warnings = check.check_with_warnings(self.root, "public")
+        self.assertEqual(problems, [], messages(problems))
+        self.assertEqual(warnings, [], messages(warnings))
+
+    def test_english_variant(self):
+        write(self.root, "assets/LN-0001/cover-en.webp", webp(1920, 1080))
+        self.front("cover: %scover.webp\n" % ASSETS, "cover: %scover-en.webp\n" % ASSETS)
+        self.assertClean("public")
+
+    def test_other_english_name(self):
+        write(self.root, "assets/LN-0001/card.webp", webp(1920, 1080))
+        self.front("cover: %scover.webp\n" % ASSETS, "cover: %scard.webp\n" % ASSETS)
+        self.assertProblem("public", "must be the zh image")
+
+    def test_field_in_one_language_only(self):
+        self.front("og: %sog.png\n" % ASSETS, "")
+        self.assertProblem("public", "og is set in only one language")
+
+    def test_missing_image(self):
+        self.front("cover: %snone.webp\n" % ASSETS)
+        self.assertProblem("public", "cover ../../../assets/LN-0001/none.webp does not exist")
+
+    def test_image_of_another_article(self):
+        write(self.root, "assets/LN-0002/cover.webp", webp(1600, 900))
+        self.front("cover: ../../../assets/LN-0002/cover.webp\n")
+        self.assertProblem("public", "must be inside assets/LN-0001/")
+        self.assertProblem("public", "assets/LN-0002 has no article")
+
+    def test_image_outside_assets(self):
+        write(self.root, "data/LN-0001/chart.png", png(1600, 900))
+        self.front("cover: ../../../data/LN-0001/chart.png\n")
+        self.assertProblem("public", "must be inside assets/LN-0001/")
+
+    def test_absolute_or_url_value(self):
+        self.front("cover: https://example.com/c.webp\n")
+        self.assertProblem("public", "cover must be a path relative to the article")
+
+    def test_types_in_assets_and_elsewhere(self):
+        write(self.root, "assets/LN-0001/anim.gif", b"GIF89a")
+        write(self.root, "assets/LN-0001/notes.md", "x")
+        write(self.root, "data/LN-0001/photo.webp", webp(10, 10))
+        write(self.root, "articles/2026/12/photo.jpg", jpeg(10, 10))
+        problems = messages(check.check(self.root, "public"))
+        for rel in ("assets/LN-0001/anim.gif", "assets/LN-0001/notes.md", "data/LN-0001/photo.webp",
+                    "articles/2026/12/photo.jpg"):
+            self.assertIn(rel + ": file type not allowed here", problems)
+
+    def test_image_size_cap(self):
+        write(self.root, "assets/LN-0001/big.jpg", jpeg(10, 10) + b"\x00" * (2 * 1024 * 1024))
+        write(self.root, "assets/LN-0001/big.svg", "<svg>" + " " * (1024 * 1024 + 10) + "</svg>")
+        problems = messages(check.check(self.root, "public"))
+        self.assertIn("assets/LN-0001/big.jpg: file is 2.0 MB, limit 2.0 MB", problems)
+        self.assertNotIn("big.svg", problems)
+
+    def test_svg_script_in_assets(self):
+        write(self.root, "assets/LN-0001/x.svg", "<svg><script>x()</script></svg>")
+        self.assertProblem("public", "SVG must not contain scripts")
+
+    def test_body_images(self):
+        self.body("![图](%sfig.jpg)" % ASSETS)
+        self.assertClean("public")
+
+    def test_body_image_missing(self):
+        self.body("![图](%snope.png)" % ASSETS)
+        self.assertProblem("public", "relative link to a file that does not exist")
+
+    def test_body_image_elsewhere(self):
+        write(self.root, "articles/2026/12/fig.png", png(10, 10))
+        self.body("![图](fig.png)")
+        self.assertProblem("public", "image fig.png must be in assets/LN-0001/")
+
+    def test_dimension_warnings_do_not_fail(self):
+        write(self.root, "assets/LN-0001/square.png", png(1000, 1000))
+        write(self.root, "assets/LN-0001/og-small.webp", webp(1200, 600, "VP8L"))
+        self.front("cover: %ssquare.png\nog: %sog-small.webp\n" % (ASSETS, ASSETS))
+        problems, warnings = check.check_with_warnings(self.root, "public")
+        self.assertEqual(problems, [], messages(problems))
+        text = messages(warnings)
+        self.assertIn("cover ../../../assets/LN-0001/square.png is 1000x1000, not about 16:9", text)
+        self.assertIn("og ../../../assets/LN-0001/og-small.webp is 1200x600, expected 1200x630", text)
+
+    def test_private_research_repo_is_not_public(self):
+        write(self.root, "tools/public-repos.txt", "luoke-research\n")
+        gh = "https://github.com/" + ORG
+        self.article(method="见 %s/luoke-research 和 %s/luoke-research" % (gh, gh) + "-private/pull/1。")
+        problems = messages(check.check(self.root, "public"))
+        self.assertIn("not public: %s/luoke-research" % ORG + "-private", problems)
+        self.assertEqual(problems.count("not public"), 1, problems)
+
+
 class HelperTests(unittest.TestCase):
     def test_tables_and_numbers(self):
         body = "| a | b |\n|---|---|\n| 1,234 ms | −0.5 |\n\ntext\n\n| c |\n|---|\n| M3 9B 2 |\n"
@@ -488,6 +627,25 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(meta, {"a": 1, "b": 2})
         self.assertEqual(first, 5)
         self.assertEqual(check.headings(body, first), [(5, "X")])
+
+    def test_image_size(self):
+        self.assertEqual(check.image_size(self._tmp(png(1200, 630))), (1200, 630))
+        self.assertEqual(check.image_size(self._tmp(jpeg(1920, 1080))), (1920, 1080))
+        self.assertEqual(check.image_size(self._tmp(webp(1600, 900))), (1600, 900))
+        self.assertEqual(check.image_size(self._tmp(webp(1200, 630, "VP8L"))), (1200, 630))
+        self.assertEqual(check.image_size(self._tmp(webp(640, 360, "VP8"))), (640, 360))
+        self.assertIsNone(check.image_size(self._tmp(b"<svg/>")))
+
+    def _tmp(self, data):
+        handle = tempfile.NamedTemporaryFile(delete=False)
+        handle.write(data)
+        handle.close()
+        self.addCleanup(Path(handle.name).unlink)
+        return handle.name
+
+    def test_english_variant_name(self):
+        self.assertEqual(check.english_variant("../a/cover.webp"), "../a/cover-en.webp")
+        self.assertEqual(check.english_variant("og.png"), "og-en.png")
 
     def test_dates_stay_strings(self):
         meta, _, _ = check.split_front_matter("---\ndate: 2026-12-03\n---\n")

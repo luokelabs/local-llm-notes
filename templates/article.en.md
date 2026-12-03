@@ -11,6 +11,9 @@ hardware: M3 Ultra 256 GB         # chip and memory only; a list for several mac
 sources: []                       # public https links only
 supersedes: []
 datasets: []
+# cover: ../../../assets/LN-NNNN/cover.webp  # optional: 16:9 card image for lists, no title text on it
+# hero: ../../../assets/LN-NNNN/hero.webp    # optional: image at the top of the article; falls back to cover
+# og: ../../../assets/LN-NNNN/og.png         # optional: 1200x630 share image; falls back to cover
 lang: en
 summary: One-sentence summary
 ---
@@ -25,7 +28,7 @@ summary: One-sentence summary
 |---|---|---|
 | Example | 0 | 0 |
 
-Data files go in `data/LN-NNNN/` and are shared by both languages. Numbers in tables must be identical to the Chinese version (the check compares them one by one).
+Data files go in `data/LN-NNNN/` and are shared by both languages. Images go in `assets/LN-NNNN/` and are referenced from the body with Markdown image syntax and a relative path (`../../../assets/LN-NNNN/name` from the article); an English-only image uses the same name with an `-en` suffix. Numbers in tables must be identical to the Chinese version (the check compares them one by one).
 
 ## Method
 

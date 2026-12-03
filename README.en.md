@@ -1,4 +1,4 @@
-# local-llm-notes: notes on running LLMs locally
+# luoke-research: notes on running LLMs locally
 
 [中文](README.md)
 
@@ -39,6 +39,7 @@ Topics: 引擎性能 Engine performance · 模型评测 Model evaluation · 神�
 articles/YYYY/MM/LN-NNNN-slug.zh.md   Chinese version
 articles/YYYY/MM/LN-NNNN-slug.en.md   English version
 data/LN-NNNN/                         data (CSV, JSON) and charts (PNG, SVG), shared by both languages
+assets/LN-NNNN/                       illustrations, cover and share images (WebP, JPEG, PNG, SVG)
 data/datasets.yml                     test sets used: source, licence, whether items may be published
 digests/YYYY-Www.zh.md / .en.md       weekly digest: new, updated and superseded articles
 templates/                            article templates
