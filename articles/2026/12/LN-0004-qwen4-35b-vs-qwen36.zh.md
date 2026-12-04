@@ -1,6 +1,6 @@
 ---
 id: LN-0004
-title: "luoke-bench：Qwen4 对比 Qwen3.6"
+title: "luoke-bench：Qwen4 对比 Qwen3.6（35B-A3B）"
 subtitle: "M3 Ultra 256 GB 不思考实测：六大类平均 71% 对 65%，会议和进程扫描退步，256K 读输入快 3.6 倍"
 date: 2026-12-04
 updated: 2026-12-04

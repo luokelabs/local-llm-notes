@@ -401,9 +401,9 @@ class PublicTests(PublicBase):
 
     def test_title_too_long(self):
         zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
-            "title: 长提示词不再卡住正在出字的请求", "title: " + "长" * 31)
+            "title: 长提示词不再卡住正在出字的请求", "title: " + "长" * 41)
         self.article(zh=zh)
-        self.assertProblem("public", "title is 31 characters; keep it to 30 for .zh.md")
+        self.assertProblem("public", "title is 41 characters; keep it to 40 for .zh.md")
 
     def test_table_numbers_must_agree(self):
         self.article(after="520")
