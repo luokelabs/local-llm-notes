@@ -43,6 +43,12 @@ TYPES = {
     "结论": "Finding",
     "推测": "Hypothesis",
 }
+# Article category: an English id, because the site uses it in URLs
+# (luoke.ai/blog?c=model-engineering). The site shows the Chinese / English names.
+CATEGORIES = {
+    "model-engineering": "模型改造",  # porting a model to new hardware or an engine: graph, quantization
+    "model-testing": "模型实测",      # measuring existing models and engines: speed, quality, energy
+}
 CONFIDENCE = {"已证实": "Confirmed", "初步": "Preliminary", "推测": "Speculative"}
 STATUS = ("进行中", "完成", "作废")
 PUBLISH = ("不公开", "待写", "已写")
@@ -68,8 +74,8 @@ RECORD_LISTS = ("topics", "models", "refs", "supersedes", "published_as")
 RECORD_SECTIONS = ("目的", "做了什么", "结果", "想法", "下一步")
 
 ARTICLE_KEYS = (
-    "id", "title", "date", "updated", "type", "confidence", "topics", "models",
-    "hardware", "sources", "supersedes", "lang", "summary",
+    "id", "title", "date", "updated", "type", "category", "confidence", "topics",
+    "models", "hardware", "sources", "supersedes", "lang", "summary",
 )
 ARTICLE_OPTIONAL = ("datasets", "cover", "hero", "og")
 # Article images: paths relative to the article, inside assets/LN-NNNN/ of the same article.
@@ -684,7 +690,7 @@ class Checker:
             for key in ("title", "summary"):
                 if key in meta and (not isinstance(meta[key], str) or not meta[key].strip()):
                     self.add(rel, line_of(key), "%s must be a non-empty string" % key)
-            for key, allowed in (("type", TYPES), ("confidence", CONFIDENCE)):
+            for key, allowed in (("type", TYPES), ("category", CATEGORIES), ("confidence", CONFIDENCE)):
                 if key in meta and meta[key] not in allowed:
                     self.add(rel, line_of(key), "%s must be one of %s" % (key, " / ".join(allowed)))
             self.check_topics(rel, meta, line_of)

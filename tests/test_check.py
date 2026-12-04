@@ -65,6 +65,7 @@ title: 长提示词不再卡住正在出字的请求
 date: 2026-12-07
 updated: 2026-12-07
 type: 测量
+category: model-testing
 confidence: 已证实
 topics: [引擎性能, 并发]
 models: [Qwen3.5-9B-4bit]
@@ -103,6 +104,7 @@ title: Long prompts no longer stall decoding
 date: 2026-12-07
 updated: 2026-12-07
 type: 测量
+category: model-testing
 confidence: {confidence}
 topics: [引擎性能, 并发]
 models: [Qwen3.5-9B-4bit]
@@ -356,6 +358,22 @@ class PublicTests(PublicBase):
     def test_metadata_must_agree(self):
         self.article(confidence="初步")
         self.assertProblem("public", "confidence differs between zh and en")
+
+    def test_category_values(self):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "category: model-testing", "category: 模型实测")
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
+            "category: model-testing", "category: 模型实测")
+        self.article(zh=zh, en=en)
+        self.assertProblem("public", "category must be one of model-engineering / model-testing")
+
+    def test_category_required(self):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "category: model-testing\n", "")
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
+            "category: model-testing\n", "")
+        self.article(zh=zh, en=en)
+        self.assertProblem("public", "missing front-matter field 'category'")
 
     def test_table_numbers_must_agree(self):
         self.article(after="520")

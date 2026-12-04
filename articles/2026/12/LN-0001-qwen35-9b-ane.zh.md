@@ -4,6 +4,7 @@ title: 在 Apple 神经引擎（ANE）上把 Qwen3.5-9B 跑到 148 tok/s：M6 �
 date: 2026-12-04
 updated: 2026-12-04
 type: 对比评测
+category: model-engineering
 confidence: 已证实
 topics: [神经引擎, 解码, 量化, 引擎性能, 内存和缓存]
 models: [Qwen3.5-9B, Qwen3.5-9B-DFlash]

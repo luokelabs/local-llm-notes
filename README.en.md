@@ -10,9 +10,9 @@ We also publish results for third-party models, including comparisons between cl
 
 - A Chinese and an English version share one id (from `LN-0001`) and are published together.
 - The body always has six sections: **Conclusions** (at most three) · **Data** (one or two tables or charts) · **Method** · **Reproduce** · **Limitations** · **Changelog**.
-- The header gives type, confidence, topics, models and hardware. Hardware is written as chip and memory only, e.g. "M3 Ultra 256 GB".
+- The header gives type, category, confidence, topics, models and hardware. Hardware is written as chip and memory only, e.g. "M3 Ultra 256 GB".
 
-The metadata values are kept identical in both versions, so they are written in Chinese. Their meaning:
+The metadata values are kept identical in both versions, so they are written in Chinese (except `category`, below). Their meaning:
 
 | Type | Meaning |
 |---|---|
@@ -22,6 +22,13 @@ The metadata values are kept identical in both versions, so they are written in 
 | 复现 Reproduction | Steps you can follow to rerun something: versions, commands, data sources |
 | 结论 Finding | A quotable statement with the evidence behind it |
 | 推测 Hypothesis | A grounded but unverified guess, with how to check it |
+
+| Category (`category`) | Meaning |
+|---|---|
+| `model-engineering` 模型改造 Model Engineering | Getting a model to run on new hardware or a new engine: porting to the Neural Engine, rewriting the graph, changing quantization |
+| `model-testing` 模型实测 Model Testing | Measuring existing models and engines: speed, quality, energy |
+
+`category` is an English id because the site uses it in URLs (e.g. `luoke.ai/blog?c=model-engineering`); the site shows the Chinese and English names.
 
 | Confidence | Meaning |
 |---|---|

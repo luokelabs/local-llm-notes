@@ -4,6 +4,7 @@ title: 一句话说清楚得到了什么
 date: YYYY-MM-DD                  # 发布日期，和所在的 YYYY/MM 目录一致
 updated: YYYY-MM-DD               # 最后一次改动的日期
 type: 测量                        # 测量 / 对比评测 / 方法 / 复现 / 结论 / 推测
+category: model-testing           # model-engineering（模型改造）/ model-testing（模型实测）
 confidence: 已证实                # 已证实 / 初步 / 推测
 topics: [引擎性能]
 models: []

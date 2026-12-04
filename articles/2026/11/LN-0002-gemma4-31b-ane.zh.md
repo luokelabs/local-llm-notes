@@ -4,6 +4,7 @@ title: "把 Gemma 4 31B 整个放进 Mac mini 的神经引擎：解码快 31%，
 date: 2026-11-27
 updated: 2026-11-27
 type: 对比评测
+category: model-engineering
 confidence: 初步
 topics: [神经引擎, 量化, 解码, 内存和缓存, 引擎性能]
 models: [gemma-4-31B-it-qat, gemma-4-31B-it-CoreAI-ANE, gemma-4-31B-it-qat-assistant-4bit, Qwen3.8-27B]

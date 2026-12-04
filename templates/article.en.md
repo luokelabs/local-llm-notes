@@ -4,6 +4,7 @@ title: One line saying what we found
 date: YYYY-MM-DD                  # publication date, matching the YYYY/MM folder
 updated: YYYY-MM-DD               # date of the last change
 type: 测量                        # all fields except lang, title and summary are identical to the zh version
+category: model-testing           # model-engineering / model-testing
 confidence: 已证实
 topics: [引擎性能]
 models: []
