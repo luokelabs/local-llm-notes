@@ -10,9 +10,10 @@ We also publish results for third-party models, including comparisons between cl
 
 - A Chinese and an English version share one id (from `LN-0001`) and are published together.
 - The body always has six sections: **Conclusions** (at most three) · **Data** (one or two tables or charts) · **Method** · **Reproduce** · **Limitations** · **Changelog**.
+- A one-line subtitle may sit under the title (at most 30 characters in Chinese, 80 in English).
 - The header gives type, category, confidence, topics, models and hardware. Hardware is written as chip and memory only, e.g. "M3 Ultra 256 GB".
 
-The metadata values are kept identical in both versions, so they are written in Chinese (except `category`, below). Their meaning:
+The metadata values are kept identical in both versions, so they are written in Chinese (except `category` and `topics`, below). Their meaning:
 
 | Type | Meaning |
 |---|---|
@@ -25,7 +26,7 @@ The metadata values are kept identical in both versions, so they are written in 
 
 | Category (`category`) | Meaning |
 |---|---|
-| `model-engineering` 模型改造 Model Engineering | Getting a model to run on new hardware or a new engine: porting to the Neural Engine, rewriting the graph, changing quantization |
+| `model-engineering` 模型改造 Model Engineering | Getting a model to run on new hardware or a new engine: porting to the ANE, rewriting the graph, changing quantization |
 | `model-testing` 模型实测 Model Testing | Measuring existing models and engines: speed, quality, energy |
 
 `category` is an English id because the site uses it in URLs (e.g. `luoke.ai/blog?c=model-engineering`); the site shows the Chinese and English names.
@@ -36,7 +37,7 @@ The metadata values are kept identical in both versions, so they are written in 
 | 初步 Preliminary | Few runs, or measured on one machine only |
 | 推测 Speculative | Not verified yet |
 
-Topics: 引擎性能 Engine performance · 模型评测 Model evaluation · 神经引擎 Neural Engine · 内存和缓存 Memory and caching · 运行时 Runtime · 并发 Concurrency · 解码 Decoding · 量化 Quantization · 评测方法 Evaluation method · 语音 Speech.
+Topics are written in English: Engine performance · Model evaluation · ANE · Memory and caching · Runtime · Concurrency · Decoding · Quantization · Evaluation method · Speech.
 
 **When a conclusion is overturned, the old article stays**: a new article points back to it with `supersedes`; small corrections go into the original's changelog.
 

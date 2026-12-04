@@ -22,7 +22,8 @@ pre-commit run --all-files  # 想先整体查一遍时
 
 - 中文版 `articles/YYYY/MM/LN-NNNN-slug.zh.md`、英文版 `articles/YYYY/MM/LN-NNNN-slug.en.md`，同一个编号、同一个短名，一起提交。从 `templates/` 复制。
 - `YYYY/MM` 是发布日期 `date` 的年月。编号不重复，删掉的也不再用。
-- 两版的 front matter 除 `lang`、`title`、`summary` 以外完全一样（类型、可信度、主题这些取值都用中文写，含义见 README.en.md）。
+- 两版的 front matter 除 `lang`、`title`、`subtitle`、`summary` 以外完全一样（类型、可信度这些取值用中文写，含义见 README.en.md；主题 `topics` 用英文，例如 `ANE`、`Quantization`）。
+- `subtitle` 可选，是标题下面的一行副标题：中文版 30 字以内，英文版 80 个字符以内，超了 check 报错。
 - `category` 必填，只能是 `model-engineering`（模型改造：把模型改到新的硬件或引擎上跑）或 `model-testing`（模型实测：拿现成的模型和引擎测速度、质量、耗电）。这个字段填英文 id，因为官网网址里直接用它。
 - 正文六段，二级标题就这六个、顺序不变：
   - 中文：`## 结论`、`## 数据`、`## 怎么测的`、`## 怎么复现`、`## 局限`、`## 变更记录`
@@ -54,4 +55,4 @@ pre-commit run --all-files  # 想先整体查一遍时
 
 Articles here are written and reviewed by luokelabs; outside contributions are not accepted for now. Please open an issue for mistakes or questions.
 
-Format: every article has `articles/YYYY/MM/LN-NNNN-slug.zh.md` and `.en.md`, committed together, with identical front matter except `lang`, `title` and `summary` (`category` is required: `model-engineering` or `model-testing`), and six sections (Conclusions, Data, Method, Reproduce, Limitations, Changelog). Tables must contain the same numbers in both versions. Data and charts live in `data/LN-NNNN/`; images live in `assets/LN-NNNN/` (WebP, JPEG, PNG, SVG, 2 MB each), referenced by relative path, with optional `cover` (16:9), `hero` and `og` (1200x630) front-matter fields; an English-only image gets an `-en` suffix. Run `pip install pre-commit && pre-commit install` once; every commit then runs `python tools/check.py --public`, and CI runs it again.
+Format: every article has `articles/YYYY/MM/LN-NNNN-slug.zh.md` and `.en.md`, committed together, with identical front matter except `lang`, `title`, `subtitle` and `summary` (`category` is required: `model-engineering` or `model-testing`; `topics` are English, e.g. `ANE`; the optional `subtitle` is at most 30 characters in Chinese and 80 in English), and six sections (Conclusions, Data, Method, Reproduce, Limitations, Changelog). Tables must contain the same numbers in both versions. Data and charts live in `data/LN-NNNN/`; images live in `assets/LN-NNNN/` (WebP, JPEG, PNG, SVG, 2 MB each), referenced by relative path, with optional `cover` (16:9), `hero` and `og` (1200x630) front-matter fields; an English-only image gets an `-en` suffix. Run `pip install pre-commit && pre-commit install` once; every commit then runs `python tools/check.py --public`, and CI runs it again.

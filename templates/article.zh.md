@@ -1,12 +1,13 @@
 ---
 id: LN-NNNN                       # 中英文两版同一个编号；文件名 articles/YYYY/MM/LN-NNNN-英文短名.zh.md
 title: 一句话说清楚得到了什么
+subtitle: 补一句标题没说到的：对象、条件或关键的数  # 可选，30 字以内
 date: YYYY-MM-DD                  # 发布日期，和所在的 YYYY/MM 目录一致
 updated: YYYY-MM-DD               # 最后一次改动的日期
 type: 测量                        # 测量 / 对比评测 / 方法 / 复现 / 结论 / 推测
 category: model-testing           # model-engineering（模型改造）/ model-testing（模型实测）
 confidence: 已证实                # 已证实 / 初步 / 推测
-topics: [引擎性能]
+topics: [Engine performance]    # 用英文，取值见 README
 models: []
 hardware: M3 Ultra 256 GB         # 只写芯片和内存；几台机器写成列表；只用云端接口时写 cloud
 sources: []                       # 只放公开能打开的 https 链接

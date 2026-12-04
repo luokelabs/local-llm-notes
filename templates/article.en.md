@@ -1,12 +1,13 @@
 ---
 id: LN-NNNN                       # same id as the Chinese version; file articles/YYYY/MM/LN-NNNN-slug.en.md
 title: One line saying what we found
+subtitle: What the title leaves out, such as the setup or the key number  # optional, at most 80 characters
 date: YYYY-MM-DD                  # publication date, matching the YYYY/MM folder
 updated: YYYY-MM-DD               # date of the last change
-type: 测量                        # all fields except lang, title and summary are identical to the zh version
+type: 测量                        # all fields except lang, title, subtitle and summary are identical to the zh version
 category: model-testing           # model-engineering / model-testing
 confidence: 已证实
-topics: [引擎性能]
+topics: [Engine performance]    # English values, listed in README.en.md
 models: []
 hardware: M3 Ultra 256 GB         # chip and memory only; a list for several machines; cloud for cloud APIs only
 sources: []                       # public https links only

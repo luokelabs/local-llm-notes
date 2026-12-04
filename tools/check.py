@@ -55,7 +55,7 @@ PUBLISH = ("不公开", "待写", "已写")
 TOPICS = {
     "引擎性能": "Engine performance",
     "模型评测": "Model evaluation",
-    "神经引擎": "Neural Engine",
+    "神经引擎": "ANE",
     "内存和缓存": "Memory and caching",
     "运行时": "Runtime",
     "并发": "Concurrency",
@@ -64,6 +64,10 @@ TOPICS = {
     "评测方法": "Evaluation method",
     "语音": "Speech",
 }
+# Articles write topics in English (the values above); internal records keep the Chinese keys.
+ARTICLE_TOPICS = tuple(TOPICS.values())
+# Optional subtitle under the article title, one per language. Length limits in characters.
+SUBTITLE_MAX = {"zh": 30, "en": 80}
 DATASET_CLASSES = ("public", "internal-eval-only", "real-user")
 
 RECORD_KEYS = (
@@ -77,7 +81,7 @@ ARTICLE_KEYS = (
     "id", "title", "date", "updated", "type", "category", "confidence", "topics",
     "models", "hardware", "sources", "supersedes", "lang", "summary",
 )
-ARTICLE_OPTIONAL = ("datasets", "cover", "hero", "og")
+ARTICLE_OPTIONAL = ("subtitle", "datasets", "cover", "hero", "og")
 # Article images: paths relative to the article, inside assets/LN-NNNN/ of the same article.
 #   cover  16:9 card image for lists, no title text on it
 #   hero   image at the top of the article (the site falls back to cover)
@@ -89,7 +93,7 @@ ARTICLE_SECTIONS = {
     "en": ("Conclusions", "Data", "Method", "Reproduce", "Limitations", "Changelog"),
 }
 # Fields that may differ between the zh and en versions of an article.
-PER_LANGUAGE = ("lang", "title", "summary")
+PER_LANGUAGE = ("lang", "title", "subtitle", "summary")
 
 RECORD_ID = re.compile(r"^R-\d{4}$")
 ARTICLE_ID = re.compile(r"^LN-\d{4}$")
@@ -473,11 +477,11 @@ class Checker:
                 self.add(rel, line_of(key), "%s: %r is not a valid id" % (key, v))
         return value
 
-    def check_topics(self, rel, meta, line_of):
+    def check_topics(self, rel, meta, line_of, known=tuple(TOPICS)):
         for t in self.check_list(rel, meta, "topics", line_of):
-            if isinstance(t, str) and t not in TOPICS:
+            if isinstance(t, str) and t not in known:
                 self.add(rel, line_of("topics"), "unknown topic %r; known: %s (add new ones to "
-                         "TOPICS in tools/check.py in both repositories)" % (t, "、".join(TOPICS)))
+                         "TOPICS in tools/check.py in both repositories)" % (t, " / ".join(known)))
 
     def check_date(self, rel, meta, key, line_of):
         value = meta.get(key)
@@ -687,13 +691,17 @@ class Checker:
                 self.add(rel, line_of("date"), "date %s does not match the folder %s/%s" % (date, year, month))
             if date and updated and updated < date:
                 self.add(rel, line_of("updated"), "updated is before date")
-            for key in ("title", "summary"):
+            for key in ("title", "subtitle", "summary"):
                 if key in meta and (not isinstance(meta[key], str) or not meta[key].strip()):
                     self.add(rel, line_of(key), "%s must be a non-empty string" % key)
+            sub = meta.get("subtitle")
+            if isinstance(sub, str) and lang in SUBTITLE_MAX and len(sub.strip()) > SUBTITLE_MAX[lang]:
+                self.add(rel, line_of("subtitle"), "subtitle is %d characters; keep it to %d for .%s.md"
+                         % (len(sub.strip()), SUBTITLE_MAX[lang], lang))
             for key, allowed in (("type", TYPES), ("category", CATEGORIES), ("confidence", CONFIDENCE)):
                 if key in meta and meta[key] not in allowed:
                     self.add(rel, line_of(key), "%s must be one of %s" % (key, " / ".join(allowed)))
-            self.check_topics(rel, meta, line_of)
+            self.check_topics(rel, meta, line_of, ARTICLE_TOPICS)
             self.check_list(rel, meta, "models", line_of)
             self.check_list(rel, meta, "supersedes", line_of, ARTICLE_ID)
             for src in self.check_list(rel, meta, "sources", line_of):
