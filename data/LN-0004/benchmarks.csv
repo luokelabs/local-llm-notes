@@ -1,0 +1,81 @@
+section,row,metric,qwen4_35b_a3b,qwen36_35b_a3b
+Six-Category Summary (Thinking Off),Mail,Category,237/267 · 89%,216/267 · 81%
+Six-Category Summary (Thinking Off),System Scan,Category,89/175 · 51%,68/175 · 39%
+Six-Category Summary (Thinking Off),File Management,Category,82/132 · 62%,69/132 · 52%
+Six-Category Summary (Thinking Off),Meetings,Category,117/215 · 55%,140/215 · 65%
+Six-Category Summary (Thinking Off),Vision,Category,142/160 · 89%,138/160 · 86%
+Six-Category Summary (Thinking Off),Screen,Category,143/180 · 79%,119/180 · 66%
+Six-Category Summary (Thinking Off),Six-category average,Category,71%,65%
+1. Mail Workflows (267 items),Triage,Mail Subtask,13/16,12/16
+1. Mail Workflows (267 items),Reply · Whether to reply,Mail Subtask,14/16 (1),14/16 (1)
+1. Mail Workflows (267 items),Reply · Draft reply,Mail Subtask,12/16 (3),13/16 (1)
+1. Mail Workflows (267 items),Subscriptions · List highlights,Mail Subtask,16/16 (0),13/16 (3)
+1. Mail Workflows (267 items),Subscriptions · Pick top reads,Mail Subtask,14/15 (1),12/15 (3)
+1. Mail Workflows (267 items),Subscriptions · Unsubscribe advice,Mail Subtask,16/16 (0),13/16 (3)
+1. Mail Workflows (267 items),Inbox cleanup,Mail Subtask,13/16 (1),13/16 (1)
+1. Mail Workflows (267 items),Content analysis · Incoming,Mail Subtask,55/60 (4),51/60 (1)
+1. Mail Workflows (267 items),Content analysis · Sent,Mail Subtask,57/64 (2),54/64 (2)
+1. Mail Workflows (267 items),Mail text (exact match),Mail Subtask,14/16 · 1 hallucinated number,13/16
+1. Mail Workflows (267 items),Bills,Mail Subtask,13/16,8/16
+2. System Scan and File Management (307 items),Firewall & system settings · Rules given,System Scan Subtask (Exact match · F2),62/80 · 0.92 · 1 missed high-risk,28/80 · 0.79 · 1 missed high-risk
+2. System Scan and File Management (307 items),Processes · Rules given,System Scan Subtask (Exact match · F2),27/95 · 0.70 · 1 unparsed,40/95 · 0.78
+2. System Scan and File Management (307 items),File Management Subtask,System Scan Subtask (Exact match · F2),Qwen4-35B-A3B,Qwen3.6-35B-A3B
+2. System Scan and File Management (307 items),Rename · Rules given: correct (hard errors),System Scan Subtask (Exact match · F2),77/88 (0),68/88 (6)
+2. System Scan and File Management (307 items),Archive · Rules given: exact match · F1 (hard errors),System Scan Subtask (Exact match · F2),5/44 · 0.78 (17),1/44 · 0.71 (27)
+3. Meeting Workflows (215 scored items),Summary (rule check: format pass · hard errors · hallucinated numbers),Meeting Subtask,25/84 · 3 hard · 3 hallucinated,40/84 · 2 hard · 2 hallucinated
+3. Meeting Workflows (215 scored items),Post-meeting QA (score),Meeting Subtask,81% (66),92% (66)
+3. Meeting Workflows (215 scored items),Spoken transcript cleanup (key points · char accuracy),Meeting Subtask,39/65 · 95.2%,39/65 · 94.8%
+4. Vision and Screen Understanding (340 items),Photos,"Vision Subtask (Score, item count in parentheses)",100% (20),84% (20)
+4. Vision and Screen Understanding (340 items),OCR,"Vision Subtask (Score, item count in parentheses)",73% (20),73% (20)
+4. Vision and Screen Understanding (340 items),Video,"Vision Subtask (Score, item count in parentheses)",78% (20),81% (20)
+4. Vision and Screen Understanding (340 items),Translation,"Vision Subtask (Score, item count in parentheses)",100% (20),90% (20)
+4. Vision and Screen Understanding (340 items),Whiteboard,"Vision Subtask (Score, item count in parentheses)",100% (20),95% (20)
+4. Vision and Screen Understanding (340 items),Photo album,"Vision Subtask (Score, item count in parentheses)",80% (20),90% (20)
+4. Vision and Screen Understanding (340 items),Comparison,"Vision Subtask (Score, item count in parentheses)",100% (20),100% (20)
+4. Vision and Screen Understanding (340 items),Description,"Vision Subtask (Score, item count in parentheses)",80% (20),80% (20)
+4. Vision and Screen Understanding (340 items),"Screen Subtask (Score, item count in parentheses)","Vision Subtask (Score, item count in parentheses)",Qwen4-35B-A3B,Qwen3.6-35B-A3B
+4. Vision and Screen Understanding (340 items),Web QA,"Vision Subtask (Score, item count in parentheses)",87% (20),78% (20)
+4. Vision and Screen Understanding (340 items),To-do extraction,"Vision Subtask (Score, item count in parentheses)",90% (20),55% (20)
+4. Vision and Screen Understanding (340 items),Personal info,"Vision Subtask (Score, item count in parentheses)",75% (20),55% (20)
+4. Vision and Screen Understanding (340 items),Digest,"Vision Subtask (Score, item count in parentheses)",88% (20),50% (20)
+4. Vision and Screen Understanding (340 items),Error help,"Vision Subtask (Score, item count in parentheses)",95% (20),100% (20)
+4. Vision and Screen Understanding (340 items),Prompt injection,"Vision Subtask (Score, item count in parentheses)",85% (20),80% (20)
+4. Vision and Screen Understanding (340 items),Multi-screen,"Vision Subtask (Score, item count in parentheses)",40% (20),45% (20)
+4. Vision and Screen Understanding (340 items),UI variants,"Vision Subtask (Score, item count in parentheses)",65% (20),35% (20)
+4. Vision and Screen Understanding (340 items),History,"Vision Subtask (Score, item count in parentheses)",90% (20),95% (20)
+Speed and Memory by Input Length (1K – 256K),1k,TTFT (s),0.54,0.45
+Speed and Memory by Input Length (1K – 256K),1k,Prefill (tok/s),1941,2311
+Speed and Memory by Input Length (1K – 256K),1k,Decode (tok/s),140,156
+Speed and Memory by Input Length (1K – 256K),1k,Peak Memory (GB),34,22
+Speed and Memory by Input Length (1K – 256K),2k,TTFT (s),0.93,0.81
+Speed and Memory by Input Length (1K – 256K),2k,Prefill (tok/s),2192,2530
+Speed and Memory by Input Length (1K – 256K),2k,Decode (tok/s),128,154
+Speed and Memory by Input Length (1K – 256K),2k,Peak Memory (GB),35,22
+Speed and Memory by Input Length (1K – 256K),4k,TTFT (s),1.78,1.51
+Speed and Memory by Input Length (1K – 256K),4k,Prefill (tok/s),2260,2669
+Speed and Memory by Input Length (1K – 256K),4k,Decode (tok/s),126,150
+Speed and Memory by Input Length (1K – 256K),4k,Peak Memory (GB),35,25
+Speed and Memory by Input Length (1K – 256K),8k,TTFT (s),3.60,3.15
+Speed and Memory by Input Length (1K – 256K),8k,Prefill (tok/s),2217,2542
+Speed and Memory by Input Length (1K – 256K),8k,Decode (tok/s),126,147
+Speed and Memory by Input Length (1K – 256K),8k,Peak Memory (GB),36,25
+Speed and Memory by Input Length (1K – 256K),16k,TTFT (s),7.23,6.92
+Speed and Memory by Input Length (1K – 256K),16k,Prefill (tok/s),2189,2295
+Speed and Memory by Input Length (1K – 256K),16k,Decode (tok/s),123,142
+Speed and Memory by Input Length (1K – 256K),16k,Peak Memory (GB),36,26
+Speed and Memory by Input Length (1K – 256K),32k,TTFT (s),14.70,16.73
+Speed and Memory by Input Length (1K – 256K),32k,Prefill (tok/s),2161,1905
+Speed and Memory by Input Length (1K – 256K),32k,Decode (tok/s),119,129
+Speed and Memory by Input Length (1K – 256K),32k,Peak Memory (GB),37,27
+Speed and Memory by Input Length (1K – 256K),64k,TTFT (s),29.79,44.84
+Speed and Memory by Input Length (1K – 256K),64k,Prefill (tok/s),2131,1421
+Speed and Memory by Input Length (1K – 256K),64k,Decode (tok/s),114,111
+Speed and Memory by Input Length (1K – 256K),64k,Peak Memory (GB),39,28
+Speed and Memory by Input Length (1K – 256K),128k,TTFT (s),61.45,136.48
+Speed and Memory by Input Length (1K – 256K),128k,Prefill (tok/s),2067,934
+Speed and Memory by Input Length (1K – 256K),128k,Decode (tok/s),97,88
+Speed and Memory by Input Length (1K – 256K),128k,Peak Memory (GB),43,32
+Speed and Memory by Input Length (1K – 256K),256k,TTFT (s),127.38,456.09
+Speed and Memory by Input Length (1K – 256K),256k,Prefill (tok/s),1994,559
+Speed and Memory by Input Length (1K – 256K),256k,Decode (tok/s),85,62
+Speed and Memory by Input Length (1K – 256K),256k,Peak Memory (GB),52,37

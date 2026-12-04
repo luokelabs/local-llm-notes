@@ -5,6 +5,7 @@ luoke-research
 luoke
 luoke-agent
 luoke-atlas
+luoke-bench
 luoke-contribute
 luoke-core
 luoke-ime
