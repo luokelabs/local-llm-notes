@@ -1,8 +1,8 @@
 ---
 id: LN-0001
 title: "Running Qwen3.5-9B at 148 tok/s on the Apple Neural Engine: M6 and M4 Benchmarks, Quality Alignment, and Porting"
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-12-04
+updated: 2026-12-04
 type: 对比评测
 confidence: 已证实
 topics: [神经引擎, 解码, 量化, 引擎性能, 内存和缓存]
@@ -16,9 +16,12 @@ sources:
   - https://huggingface.co/z-lab/Qwen3.5-9B-DFlash
 supersedes: []
 datasets: [cmmlu-335, mmlu-285, ifeval-64, humaneval-plus-32, zh-holdout-40, zh-writing-30]
+cover: ../../../assets/LN-0001/cover.svg
 lang: en
 summary: We run the original Qwen3.5-9B on the Apple Neural Engine of M6 and M4 Mac minis with speculative decoding, prefix caching, and pipelined prefill. At matched quality against bf16 and GPU 4-bit, M6 long-context decode reaches ~2.2× GPU + DFlash at 72%–80% less energy per token; on M4, ANE wins on both long-context decode and cold prefill at roughly a fifth of the net energy. Code and prebuilt weights are open-sourced.
 ---
+
+> A research release from Luoke Labs: an experiment in pushing a 9B hybrid architecture to its limits on the Apple Neural Engine (ANE) across M6 and M4, not a model used in our products. Code: [luokelabs/qwen3.5-9b-ane](https://github.com/luokelabs/qwen3.5-9b-ane). ANE weights: [Hugging Face](https://huggingface.co/luokelabs/Qwen3.5-9B-CoreAI-ANE).
 
 ## Conclusions
 
@@ -215,4 +218,4 @@ To rebuild everything from the original bf16 checkpoints (GPTQ, INT8/LUT6 patche
 
 ## Changelog
 
-- 2026-12-03: first version, covering M6 (32 GB) and M4 (24 GB) benchmarks and open-source release links.
+- 2026-12-04: first version, covering M6 (32 GB) and M4 (24 GB) benchmarks and open-source release links.
