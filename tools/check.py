@@ -69,7 +69,7 @@ ARTICLE_TOPICS = tuple(TOPICS.values())
 # Length limits in characters, per language. The title stays short; the optional
 # subtitle under it carries the setup and the key numbers.
 LENGTH_MAX = {
-    "title": {"zh": 30, "en": 70},
+    "title": {"zh": 40, "en": 70},   # zh 40: room for a benchmark name plus model and size, e.g. LN-0004
     "subtitle": {"zh": 70, "en": 160},
     "ogLine": {"zh": 100, "en": 100},
     "ogDescription": {"zh": 120, "en": 220},
