@@ -2,8 +2,8 @@
 id: LN-0003
 title: "Mistral 嵌入对比 EmbeddingGemma 2"
 subtitle: "M2 16 GB 六组中英文图文检索：Mistral 文本检索落后且慢约 3 倍，图片多数落后，中文扫描件 0.771 对 0.317"
-date: 2026-12-04
-updated: 2026-12-04
+date: 2026-12-01
+updated: 2026-12-01
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -161,4 +161,4 @@ mx.eval(g_vec)
 
 ## 变更记录
 
-- 2026-12-04：首发。
+- 2026-12-01：首发。
