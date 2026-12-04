@@ -1,7 +1,7 @@
 ---
 id: LN-0001
-title: 在 Apple 神经引擎（ANE）上把 Qwen3.5-9B 跑到 148 tok/s：M6 与 M4 实测、质量对齐与跨代移植
-subtitle: "质量追平 BF16，长上下文解码约为 GPU 的 2.2 倍"
+title: "Qwen3.5-9B 在 ANE 上跑到 148 tok/s"
+subtitle: "M6 与 M4 Mac mini 实测：质量追平 BF16，长上下文解码约为 GPU 的 2.2 倍、省电七成以上，附跨代移植方法"
 date: 2026-12-04
 updated: 2026-12-04
 type: 对比评测

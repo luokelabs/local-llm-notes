@@ -1,7 +1,7 @@
 ---
 id: LN-0002
-title: "把 Gemma 4 31B 整个放进 Mac mini 的神经引擎：解码快 31%，每 token 用电省一半以上"
-subtitle: "预填追平 GPU 且省电，质量略低于 4.5 位版"
+title: "Gemma 4 31B 整个跑在 ANE 上"
+subtitle: "32 GB Mac mini（M6）实测：解码比 MLX 快 31%，每 token 省电过半；预填追平 GPU，质量略低于 4.5 位版"
 date: 2026-11-27
 updated: 2026-11-27
 type: 对比评测
