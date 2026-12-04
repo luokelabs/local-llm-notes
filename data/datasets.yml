@@ -43,3 +43,33 @@ datasets:
     source: https://huggingface.co/datasets/Salesforce/wikitext
     licence: CC-BY-SA-3.0
     class: public
+  miracl-zh:
+    name: MIRACL zh dev 抽样子集（2,500 段，135 题，seed 20261109）
+    source: https://huggingface.co/datasets/mteb/MIRACLRetrievalHardNegatives
+    licence: CC BY-SA 4.0（标注 Apache-2.0，段落源自维基百科，仅公开分数）
+    class: public
+  t2-zh:
+    name: T2Retrieval / T2Ranking 抽样子集（5,000 段，270 题，seed 20261109）
+    source: https://huggingface.co/datasets/mteb/T2Retrieval
+    licence: Apache-2.0（仅公开分数）
+    class: public
+  miracl-en:
+    name: MIRACL en dev 抽样子集（2,000 段，90 题，seed 20261109）
+    source: https://huggingface.co/datasets/mteb/MIRACLRetrievalHardNegatives
+    licence: CC BY-SA 4.0（标注 Apache-2.0，段落源自维基百科，仅公开分数）
+    class: public
+  xm3600-zh:
+    name: Crossmodal-3600 中文描述找照片子集（1,500 张照片，270 题，seed 20261109）
+    source: https://huggingface.co/datasets/mteb/XM3600T2IRetrieval
+    licence: CC BY-SA 4.0（描述 CC BY 4.0 / MTEB 打包 CC BY-SA 4.0，Open Images 照片 CC BY 2.0，仅公开分数）
+    class: public
+  mvision-zh:
+    name: MIRACL-VISION zh 网页截图与扫描 PDF 子集（1,000 张截图 + 1,000 页 PDF，170 题，seed 20261109）
+    source: https://huggingface.co/datasets/nvidia/miracl-vision
+    licence: CC BY-SA 4.0（附加说明 Apache-2.0，仅公开分数）
+    class: public
+  vidore-en:
+    name: ViDoRe v3 英文 PDF 找页子集（hr / finance_en / industrial 抽样 2,500 页，135 题，seed 20261109）
+    source: https://huggingface.co/datasets/vidore/vidore_v3_hr
+    licence: CC BY 4.0 / 公有领域 / Distribution Statement A（仅公开分数）
+    class: public
