@@ -17,3 +17,4 @@ luoke-search
 macaq-mlx
 gemma4-31b-ane
 qwen3.5-9b-ane
+Qwen3.5-9B-CoreAI-ANE

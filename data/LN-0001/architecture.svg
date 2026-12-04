@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 432" width="1120" height="432" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="432" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="21" font-weight="700" fill="#3A1F14">Qwen3.5-9B Core AI ANE Runtime Architecture</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">Prefix snapshots &amp; RAM stash → Optional ANE+GPU pipelined prefill → Hybrid DFlash/MTP speculative decode on ANE</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7A5E52"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8556B"/>
+    </marker>
+  </defs>
+  <rect x="36" y="98" width="224" height="134" rx="12" fill="#FFF8EE" stroke="#7AD293" stroke-width="2"/>
+  <text x="50" y="124" font-size="13.5" font-weight="700" fill="#3A1F14">1. Two-Tier Prefix Cache</text>
+  <text x="50" y="144" font-size="11.5" fill="#7A5E52">• 512-tok DeltaNet snapshots</text>
+  <text x="50" y="161" font-size="11.5" fill="#7A5E52">  (33 MB each, up to 16)</text>
+  <text x="50" y="178" font-size="11.5" fill="#7A5E52">• 3 GB RAM timeline stash</text>
+  <text x="50" y="195" font-size="11.5" fill="#7A5E52">  (multi-doc / chat switching)</text>
+  <text x="50" y="212" font-size="11.5" fill="#7A5E52">→ Cache hit TTFT: 0.2–0.7 s</text>
+  <rect x="294" y="98" width="252" height="134" rx="12" fill="#FFF8EE" stroke="#627DDD" stroke-width="2"/>
+  <text x="308" y="124" font-size="13.5" font-weight="700" fill="#3A1F14">2. Prefill (Cold / Delta)</text>
+  <text x="308" y="144" font-size="11.5" fill="#7A5E52">M6 default (PP=1, ≥1024 tok):</text>
+  <text x="308" y="161" font-size="11.5" fill="#7A5E52">  L0–15 ANE (p64) || L16–31 GPU</text>
+  <text x="308" y="178" font-size="11.5" fill="#7A5E52">  Exact fp16 weights → KV + GDN</text>
+  <text x="308" y="195" font-size="11.5" fill="#7A5E52">M4 / Low-power (PP=0):</text>
+  <text x="308" y="212" font-size="11.5" fill="#7A5E52">  All 32 layers pure ANE (p64)</text>
+  <rect x="582" y="88" width="502" height="310" rx="16" fill="#FFF8EE" stroke="#E8556B" stroke-width="2"/>
+  <text x="602" y="116" font-size="14.5" font-weight="700" fill="#E8556B">3. Speculative Decode Loop (100% ANE)</text>
+  <rect x="602" y="132" width="218" height="114" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1.2"/>
+  <text x="616" y="158" font-size="13.5" font-weight="700" fill="#3A1F14">Hybrid Drafter Router</text>
+  <text x="616" y="178" font-size="11.5" fill="#7A5E52">Per-cycle EMA (HY_THR=0.6)</text>
+  <text x="616" y="195" font-size="11.5" fill="#7A5E52">• High accept → DFlash (15 tok)</text>
+  <text x="616" y="212" font-size="11.5" fill="#7A5E52">• Low accept → MTP (≤5 tok)</text>
+  <text x="616" y="229" font-size="11.5" fill="#7A5E52">• Probe DFlash every 24 cycles</text>
+  <rect x="844" y="132" width="220" height="114" rx="12" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1.2"/>
+  <text x="858" y="158" font-size="13.5" font-weight="700" fill="#3A1F14">ANE Drafters (LUT4)</text>
+  <text x="858" y="178" font-size="11.5" fill="#7A5E52">• DFlash kdq2t16_vk (848 MB)</text>
+  <text x="858" y="195" font-size="11.5" fill="#7A5E52">  6 layers, 98K re-ranked head</text>
+  <text x="858" y="212" font-size="11.5" fill="#7A5E52">• Native MTP_vk (189 MB)</text>
+  <text x="858" y="229" font-size="11.5" fill="#7A5E52">  1 layer, 32K re-ranked head</text>
+  <rect x="602" y="272" width="462" height="112" rx="12" fill="#FDF4E4" stroke="#E8556B" stroke-width="1.5"/>
+  <text x="616" y="298" font-size="13.5" font-weight="700" fill="#3A1F14">Target Model Adaptive Verify (8 or 16 rows)</text>
+  <text x="616" y="318" font-size="11.5" fill="#7A5E52">• M6 target (4.8 GB): LUT4 GPTQ + INT8 layers 8–15 + L0 BF16</text>
+  <text x="616" y="335" font-size="11.5" fill="#7A5E52">• M4 target (4.2 GB): LUT4 GPTQ + LUT6 L8–15 &amp; L0 + H16 graph</text>
+  <text x="616" y="352" font-size="11.5" fill="#7A5E52">• GDN_P=16 lazy commit · auto-selects v8 (~37 ms) or v16 (~40 ms)</text>
+  <text x="616" y="369" font-size="11.5" fill="#7A5E52">• Exact greedy / rejection-sampled verify + KV &amp; GDN rollback</text>
+  <rect x="36" y="256" width="510" height="142" rx="12" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1.2"/>
+  <text x="50" y="282" font-size="13.5" font-weight="700" fill="#3A1F14">Hardware-Matched Optimizations</text>
+  <text x="50" y="302" font-size="11.5" fill="#7A5E52">• Zero-copy prefill views: prevents ANE power-drop stalls (2× speedup)</text>
+  <text x="50" y="319" font-size="11.5" fill="#7A5E52">• Re-ranked draft vocab (_vk): Chinese OOV 31.5% → 0.75% (+13% zh)</text>
+  <text x="50" y="336" font-size="11.5" fill="#7A5E52">• Exact ANE teacher KD: removes 19% BF16 mismatch (+30% JSON)</text>
+  <text x="50" y="353" font-size="11.5" fill="#7A5E52">• RESET_CLEAR_KV=1 + streaming UTF-8 guard: bit-reproducible &amp; clean</text>
+  <line x1="260" y1="165" x2="290" y2="165" stroke="#7A5E52" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="546" y1="165" x2="578" y2="165" stroke="#7A5E52" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="820" y1="189" x2="840" y2="189" stroke="#7A5E52" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="954" y1="246" x2="954" y2="268" stroke="#E8556B" stroke-width="2" marker-end="url(#arr-coral)"/>
+  <line x1="710" y1="272" x2="710" y2="250" stroke="#E8556B" stroke-width="2" marker-end="url(#arr-coral)"/>
+  <text x="40" y="418" font-size="11" fill="#7A5E52">Code: github.com/luokelabs/qwen3.5-9b-ane · Weights: huggingface.co/luokelabs/Qwen3.5-9B-CoreAI-ANE</text>
+</svg>

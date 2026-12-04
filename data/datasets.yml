@@ -2,13 +2,34 @@
 #   public              公开题集，许可允许再分发：题目、答复可以放进 data/
 #   internal-eval-only  许可只允许内部评测（或我们自己的验证集）：只公开分数
 #   real-user           来自真实用户的数据：只公开分数
-# 文章的 front matter 用 datasets: [题集编号] 引用；没有列题集、或列了不是 public 的，
-# data/LN-NNNN/ 里的 CSV、JSON 就不能有题目、答复这类文字（检查会拦）。
-#
-# datasets:
-#   example-set:
-#     name: 某个题集
-#     source: https://example.com/dataset
-#     licence: 只许研究和评测，不许再分发原文
-#     class: internal-eval-only
-datasets: {}
+datasets:
+  cmmlu-335:
+    name: CMMLU 335 题抽样子集（67 学科 × 5 题，seed 1）
+    source: https://huggingface.co/datasets/haonan-li/cmmlu
+    licence: CC-BY-NC-SA 4.0（评测基准，仅公开分数）
+    class: internal-eval-only
+  mmlu-285:
+    name: MMLU 285 题抽样子集（57 学科 × 5 题，seed 1）
+    source: https://huggingface.co/datasets/cais/mmlu
+    licence: MIT（仅公开分数）
+    class: public
+  ifeval-64:
+    name: IFEval 64 题抽样子集
+    source: https://huggingface.co/datasets/google/IFEval
+    licence: Apache-2.0（仅公开分数）
+    class: public
+  humaneval-plus-32:
+    name: HumanEval / HumanEval+ 32 题抽样子集
+    source: https://github.com/evalplus/evalplus
+    licence: Apache-2.0（仅公开分数）
+    class: public
+  zh-holdout-40:
+    name: 中文为主 40 题留出集（开源在 qwen3.5-9b-ane eval/zh_holdout40.json）
+    source: https://github.com/luokelabs/qwen3.5-9b-ane
+    licence: MIT
+    class: public
+  zh-writing-30:
+    name: 中文长写作 30 题盲评测速集（800 token）
+    source: https://github.com/luokelabs/qwen3.5-9b-ane
+    licence: MIT
+    class: public

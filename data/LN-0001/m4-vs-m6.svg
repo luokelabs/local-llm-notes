@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 508" width="1120" height="508" role="img" style="font-family: Figtree, 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;">
+  <rect width="1120" height="508" rx="20" fill="#FDF4E4"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#3A1F14">M4 (H16) vs M6 (H18): ANE + Speculative Decoding vs GPU</text>
+  <text x="40" y="68" font-size="13" fill="#7A5E52">M4 uses LUT6 L8–15 + LUT6 L0 mixer (PP=0) · M6 uses INT8 L8–15 + pipelined prefill (PP=1)</text>
+  <rect x="40" y="84" width="13" height="13" rx="3" fill="#E8556B"/>
+  <text x="59" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">ANE (this build)</text>
+  <rect x="196" y="84" width="13" height="13" rx="3" fill="#627DDD"/>
+  <text x="215" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU + DFlash (MLX 4-bit, b5)</text>
+  <rect x="442" y="84" width="13" height="13" rx="3" fill="#F09C54"/>
+  <text x="461" y="95" font-size="12.5" font-weight="600" fill="#3A1F14">GPU Plain (MLX 4-bit)</text>
+  <rect x="36" y="114" width="516" height="352" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="58" y="145" font-size="15" font-weight="700" fill="#3A1F14">M4 Mac mini 24 GB — Decode (tok/s)</text>
+  <line x1="160.0" y1="164" x2="160.0" y2="432" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="160.0" y="451" text-anchor="middle" font-size="11.5" fill="#7A5E52">0</text>
+  <line x1="253.2" y1="164" x2="253.2" y2="432" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="253.2" y="451" text-anchor="middle" font-size="11.5" fill="#7A5E52">30</text>
+  <line x1="346.3" y1="164" x2="346.3" y2="432" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="346.3" y="451" text-anchor="middle" font-size="11.5" fill="#7A5E52">60</text>
+  <line x1="439.5" y1="164" x2="439.5" y2="432" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="439.5" y="451" text-anchor="middle" font-size="11.5" fill="#7A5E52">90</text>
+  <text x="150" y="193" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">JSON (short)</text>
+  <rect x="160" y="172" width="244.7" height="10" rx="3" fill="#E8556B"/>
+  <text x="409.7" y="181" font-size="10.8" font-weight="700" fill="#E8556B">78.8 (1.23×)</text>
+  <rect x="160" y="185" width="198.7" height="10" rx="3" fill="#627DDD"/>
+  <text x="363.7" y="194" font-size="10.8" font-weight="400" fill="#7A5E52">64.0</text>
+  <rect x="160" y="198" width="66.8" height="10" rx="3" fill="#F09C54"/>
+  <text x="231.8" y="207" font-size="10.8" font-weight="400" fill="#7A5E52">21.5</text>
+  <text x="150" y="244" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Code (short)</text>
+  <rect x="160" y="223" width="226.4" height="10" rx="3" fill="#E8556B"/>
+  <text x="391.4" y="232" font-size="10.8" font-weight="700" fill="#E8556B">72.9 (1.17×)</text>
+  <rect x="160" y="236" width="193.8" height="10" rx="3" fill="#627DDD"/>
+  <text x="358.8" y="245" font-size="10.8" font-weight="400" fill="#7A5E52">62.4</text>
+  <rect x="160" y="249" width="66.8" height="10" rx="3" fill="#F09C54"/>
+  <text x="231.8" y="258" font-size="10.8" font-weight="400" fill="#7A5E52">21.5</text>
+  <text x="150" y="295" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">8K Code</text>
+  <rect x="160" y="274" width="211.8" height="10" rx="3" fill="#E8556B"/>
+  <text x="376.8" y="283" font-size="10.8" font-weight="700" fill="#E8556B">68.2 (1.54×)</text>
+  <rect x="160" y="287" width="137.3" height="10" rx="3" fill="#627DDD"/>
+  <text x="302.3" y="296" font-size="10.8" font-weight="400" fill="#7A5E52">44.2</text>
+  <rect x="160" y="300" width="62.4" height="10" rx="3" fill="#F09C54"/>
+  <text x="227.4" y="309" font-size="10.8" font-weight="400" fill="#7A5E52">20.1</text>
+  <text x="150" y="346" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">16K Code</text>
+  <rect x="160" y="325" width="208.1" height="10" rx="3" fill="#E8556B"/>
+  <text x="373.1" y="334" font-size="10.8" font-weight="700" fill="#E8556B">67.0 (2.06×)</text>
+  <rect x="160" y="338" width="100.9" height="10" rx="3" fill="#627DDD"/>
+  <text x="265.9" y="347" font-size="10.8" font-weight="400" fill="#7A5E52">32.5</text>
+  <rect x="160" y="351" width="59.6" height="10" rx="3" fill="#F09C54"/>
+  <text x="224.6" y="360" font-size="10.8" font-weight="400" fill="#7A5E52">19.2</text>
+  <text x="150" y="397" text-anchor="end" font-size="12.5" font-weight="600" fill="#3A1F14">Chinese (40q)</text>
+  <rect x="160" y="376" width="58.4" height="10" rx="3" fill="#E8556B"/>
+  <text x="223.4" y="385" font-size="10.8" font-weight="700" fill="#E8556B">18.8 (0.81×)</text>
+  <rect x="160" y="389" width="72.4" height="10" rx="3" fill="#627DDD"/>
+  <text x="237.4" y="398" font-size="10.8" font-weight="400" fill="#7A5E52">23.3</text>
+  <rect x="160" y="402" width="66.1" height="10" rx="3" fill="#F09C54"/>
+  <text x="231.1" y="411" font-size="10.8" font-weight="400" fill="#7A5E52">21.3</text>
+  <rect x="568" y="114" width="516" height="352" rx="14" fill="#FFF8EE" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="590" y="145" font-size="15" font-weight="700" fill="#3A1F14">Cold Prefill Throughput (tok/s): M4 vs M6</text>
+  <line x1="668.0" y1="164" x2="668.0" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="668.0" y="405" text-anchor="middle" font-size="11.5" fill="#7A5E52">0</text>
+  <line x1="749.5" y1="164" x2="749.5" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="749.5" y="405" text-anchor="middle" font-size="11.5" fill="#7A5E52">400</text>
+  <line x1="831.1" y1="164" x2="831.1" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="831.1" y="405" text-anchor="middle" font-size="11.5" fill="#7A5E52">800</text>
+  <line x1="912.6" y1="164" x2="912.6" y2="386" stroke="#E9DCCB" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="912.6" y="405" text-anchor="middle" font-size="11.5" fill="#7A5E52">1200</text>
+  <text x="658" y="196" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">M4 · 8K</text>
+  <rect x="668" y="176" width="85.4" height="14" rx="4" fill="#E8556B"/>
+  <text x="759.4" y="187" font-size="11" font-weight="700" fill="#E8556B">419  (1.88× · −78% J)</text>
+  <rect x="668" y="194" width="45.5" height="14" rx="4" fill="#627DDD"/>
+  <text x="719.5" y="205" font-size="11" font-weight="400" fill="#7A5E52">223</text>
+  <text x="658" y="247" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">M4 · 16K</text>
+  <rect x="668" y="227" width="84.8" height="14" rx="4" fill="#E8556B"/>
+  <text x="758.8" y="238" font-size="11" font-weight="700" fill="#E8556B">416  (1.99× · −76% J)</text>
+  <rect x="668" y="245" width="42.6" height="14" rx="4" fill="#627DDD"/>
+  <text x="716.6" y="256" font-size="11" font-weight="400" fill="#7A5E52">209</text>
+  <text x="658" y="298" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">M6 · 8K</text>
+  <rect x="668" y="278" width="235.8" height="14" rx="4" fill="#E8556B"/>
+  <text x="909.9" y="289" font-size="11" font-weight="700" fill="#E8556B">1157  (1.02× · −9% J)</text>
+  <rect x="668" y="296" width="230.3" height="14" rx="4" fill="#627DDD"/>
+  <text x="904.3" y="307" font-size="11" font-weight="400" fill="#7A5E52">1130</text>
+  <text x="658" y="349" text-anchor="end" font-size="13" font-weight="600" fill="#3A1F14">M6 · 16K</text>
+  <rect x="668" y="329" width="229.7" height="14" rx="4" fill="#E8556B"/>
+  <text x="903.7" y="340" font-size="11" font-weight="700" fill="#E8556B">1127  (1.07× · −8% J)</text>
+  <rect x="668" y="347" width="214.0" height="14" rx="4" fill="#627DDD"/>
+  <text x="888.0" y="358" font-size="11" font-weight="400" fill="#7A5E52">1050</text>
+  <rect x="590" y="416" width="472" height="36" rx="8" fill="#FDF4E4" stroke="#E9DCCB" stroke-width="1"/>
+  <text x="604" y="438" font-size="11.5" fill="#3A1F14">On M4, pure ANE (PP=0) prefills ~2× faster than GPU at ~1/4 the energy.</text>
+  <text x="40" y="490" font-size="11" fill="#7A5E52">8K prompt = 7,673 tokens, 16K prompt = 15,865 tokens. M4 idle 6.0–6.7 W; M6 idle ~1.9 W. Source: Luoke Labs</text>
+</svg>
