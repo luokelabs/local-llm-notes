@@ -1,8 +1,8 @@
 ---
 id: LN-0001
 title: "Running Qwen3.5-9B at 148 tok/s on the Apple Neural Engine: M6 and M4 Benchmarks, Quality Alignment, and Porting"
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-12-04
+updated: 2026-12-04
 type: 对比评测
 confidence: 已证实
 topics: [神经引擎, 解码, 量化, 引擎性能, 内存和缓存]
@@ -215,4 +215,4 @@ To rebuild everything from the original bf16 checkpoints (GPTQ, INT8/LUT6 patche
 
 ## Changelog
 
-- 2026-12-03: first version, covering M6 (32 GB) and M4 (24 GB) benchmarks and open-source release links.
+- 2026-12-04: first version, covering M6 (32 GB) and M4 (24 GB) benchmarks and open-source release links.

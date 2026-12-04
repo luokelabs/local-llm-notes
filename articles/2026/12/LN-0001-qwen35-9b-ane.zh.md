@@ -1,8 +1,8 @@
 ---
 id: LN-0001
 title: 在 Apple 神经引擎（ANE）上把 Qwen3.5-9B 跑到 148 tok/s：M6 与 M4 实测、质量对齐与跨代移植
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-12-04
+updated: 2026-12-04
 type: 对比评测
 confidence: 已证实
 topics: [神经引擎, 解码, 量化, 引擎性能, 内存和缓存]
@@ -215,4 +215,4 @@ M4=1 HF_DIR="$Q9_MODELS/Qwen3.5-9B-CoreAI-ANE" runtime/serve_q9.sh 16384
 
 ## 变更记录
 
-- 2026-12-03：首发，汇总 M6（32 GB）与 M4（24 GB）完整实测结果及开源仓库信息。
+- 2026-12-04：首发，汇总 M6（32 GB）与 M4（24 GB）完整实测结果及开源仓库信息。
