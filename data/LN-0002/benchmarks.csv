@@ -1,0 +1,41 @@
+benchmark,setup,metric,value,unit,notes
+decode_short_16,ANE m3 + MTP,speed,26.1,tok/s,16 prompts x 128 tokens greedy
+decode_short_16,GPU MLX + MTP,speed,19.9,tok/s,16 prompts x 128 tokens greedy
+decode_short_16,GPU llama.cpp + MTP (6),speed,19.7,tok/s,16 prompts x 128 tokens greedy
+decode_short_16,ANE m3 plain,speed,8.6,tok/s,no drafter
+decode_short_16,GPU MLX plain,speed,8.2,tok/s,no drafter
+decode_short_16,GPU llama.cpp plain,speed,8.0,tok/s,no drafter
+decode_short_16,ANE m3 + MTP,power,18.8,W,whole machine (first round 24.45 tok/s)
+decode_short_16,ANE m3 + MTP,energy_per_token,0.77,J/tok,whole machine not idle-subtracted
+decode_short_16,GPU MLX + MTP,power,39.4,W,whole machine
+decode_short_16,GPU MLX + MTP,energy_per_token,2.00,J/tok,whole machine not idle-subtracted
+decode_short_16,GPU llama.cpp + MTP (6),power,34.7,W,whole machine
+decode_short_16,GPU llama.cpp + MTP (6),energy_per_token,1.92,J/tok,whole machine not idle-subtracted
+sustained_25min,ANE m3 + MTP,speed,24.4,tok/s,35 rounds x 1024 tokens no throttling
+sustained_25min,ANE m3 + MTP,power,21.8,W,whole machine (GPU 0.8 W)
+sustained_25min,ANE m3 + MTP,energy_per_token,0.92,J/tok,whole machine
+sustained_25min,ANE m3 + MTP,peak_temp,70.3,C,chip peak temperature
+sustained_25min,GPU MLX + MTP,speed,17.6,tok/s,26 rounds x 1024 tokens no throttling
+sustained_25min,GPU MLX + MTP,power,39.2,W,whole machine (GPU 17.3 W)
+sustained_25min,GPU MLX + MTP,energy_per_token,2.24,J/tok,whole machine
+sustained_25min,GPU MLX + MTP,peak_temp,81.5,C,chip peak temperature
+e2e_500_1000,ANE m3u2-4k + MTP,avg_total_time,15.7,s,6 prompts max 512 tokens
+e2e_500_1000,ANE m3k-16k + MTP,avg_total_time,16.5,s,6 prompts max 512 tokens
+e2e_500_1000,GPU MLX + MTP,avg_total_time,20.5,s,6 prompts max 512 tokens
+e2e_500_1000,ANE m3 old 8-tok prefill,avg_total_time,23.7,s,before large prefill entries
+prefill_power_1k,ANE m3k-16k,energy_per_token,108,mJ/tok,4.5 s at 26.1 W
+prefill_power_1k,GPU MLX,energy_per_token,155,mJ/tok,4.5 s at 37.5 W
+prefill_power_4k,ANE m3k-16k,energy_per_token,114,mJ/tok,17.1 s at 27.2 W
+prefill_power_4k,GPU MLX,energy_per_token,179,mJ/tok,17.4 s at 41.9 W
+prefill_power_8k,ANE m3k-16k,energy_per_token,121,mJ/tok,38.1 s at 25.7 W
+prefill_power_8k,GPU MLX,energy_per_token,190,mJ/tok,35.5 s at 43.3 W
+prefill_power_15k,ANE m3k-16k,energy_per_token,125,mJ/tok,75.1 s at 25.0 W
+prefill_power_15k,GPU MLX,energy_per_token,194,mJ/tok,71.4 s at 41.1 W
+quality_160,ANE m3 (~3.8 bpw),ifeval_strict_prompt,82.8,%,64 items
+quality_160,ANE m3 (~3.8 bpw),humaneval_plus,90.6,%,32 items
+quality_160,ANE m3 (~3.8 bpw),cmmlu,67.2,%,64 items
+quality_160,ANE m3k-16k,kl_ref64,0.2202,KL,59/64 top-1
+quality_160,GPU MLX (~4.5 bpw),ifeval_strict_prompt,85.9,%,64 items
+quality_160,GPU MLX (~4.5 bpw),humaneval_plus,93.8,%,32 items
+quality_160,GPU MLX (~4.5 bpw),cmmlu,68.8,%,64 items
+quality_160,GPU MLX (~4.5 bpw),kl_ref64,0.172,KL,61/64 top-1

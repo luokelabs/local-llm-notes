@@ -33,3 +33,13 @@ datasets:
     source: https://github.com/luokelabs/qwen3.5-9b-ane
     licence: MIT
     class: public
+  cmmlu-64:
+    name: CMMLU 64 题抽样子集（64 学科 × 1 题，seed 0）
+    source: https://huggingface.co/datasets/haonan-li/cmmlu
+    licence: CC-BY-NC-SA 4.0（评测基准，仅公开分数）
+    class: internal-eval-only
+  wikitext-2:
+    name: WikiText-2 测试集（长上下文大海捞针底稿）
+    source: https://huggingface.co/datasets/Salesforce/wikitext
+    licence: CC-BY-SA-3.0
+    class: public
