@@ -1,7 +1,7 @@
 ---
 id: LN-0003
-title: "Mistral Multimodal Embed 1B 实测对比 EmbeddingGemma 2：端侧图文检索可以替代统一嵌入模型吗？"
-subtitle: "M2 16 GB 六组中英文纯向量实测，仅扫描 PDF 反转"
+title: "Mistral 嵌入不敌 EmbeddingGemma 2"
+subtitle: "M2 16 GB 六组图文检索：文本落后、慢约 3 倍、多占约 2 GB；图片有输有赢，仅中文扫描件反超（0.771 对 0.317）"
 date: 2026-12-04
 updated: 2026-12-04
 type: 对比评测
