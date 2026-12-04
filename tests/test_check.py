@@ -395,9 +395,15 @@ class PublicTests(PublicBase):
         self.assertClean("public")
 
     def test_subtitle_too_long(self):
-        self.subtitled("长" * 31, "x" * 81)
-        self.assertProblem("public", "subtitle is 31 characters; keep it to 30")
-        self.assertProblem("public", "subtitle is 81 characters; keep it to 80")
+        self.subtitled("长" * 71, "x" * 161)
+        self.assertProblem("public", "subtitle is 71 characters; keep it to 70")
+        self.assertProblem("public", "subtitle is 161 characters; keep it to 160")
+
+    def test_title_too_long(self):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "title: 长提示词不再卡住正在出字的请求", "title: " + "长" * 31)
+        self.article(zh=zh)
+        self.assertProblem("public", "title is 31 characters; keep it to 30 for .zh.md")
 
     def test_table_numbers_must_agree(self):
         self.article(after="520")

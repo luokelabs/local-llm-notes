@@ -1,7 +1,7 @@
 ---
 id: LN-0002
-title: "Running Gemma 4 31B Entirely on the Apple Neural Engine: 31% Faster Decode at Less Than Half the Energy"
-subtitle: "GPU-level prefill at lower energy; quality slightly below 4.5-bit MLX"
+title: "Running Gemma 4 31B Entirely on the Apple Neural Engine"
+subtitle: "On a 32 GB M6 Mac mini: 31% faster decode than MLX at less than half the energy per token; GPU-level prefill, quality slightly below 4.5-bit MLX"
 date: 2026-11-27
 updated: 2026-11-27
 type: 对比评测
