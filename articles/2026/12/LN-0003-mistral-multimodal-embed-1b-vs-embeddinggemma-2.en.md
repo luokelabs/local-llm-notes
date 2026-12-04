@@ -2,8 +2,8 @@
 id: LN-0003
 title: "Mistral Multimodal Embed 1B vs EmbeddingGemma 2"
 subtitle: "Six retrieval benchmarks on M2 16 GB: Mistral is behind and ~3× slower on text, behind on most images, ahead on scanned Chinese PDFs (0.771 vs 0.317)"
-date: 2026-12-04
-updated: 2026-12-04
+date: 2026-12-01
+updated: 2026-12-01
 type: 对比评测
 category: model-testing
 confidence: 初步
@@ -161,4 +161,4 @@ All six upstream datasets are registered in [datasets.yml](../../../data/dataset
 
 ## Changelog
 
-- 2026-12-04: Initial publication.
+- 2026-12-01: Initial publication.
