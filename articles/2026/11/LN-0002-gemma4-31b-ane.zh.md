@@ -1,8 +1,8 @@
 ---
 id: LN-0002
 title: "把 Gemma 4 31B 整个放进 Mac mini 的神经引擎：解码快 31%，每 token 用电省一半以上"
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-11-27
+updated: 2026-11-27
 type: 对比评测
 confidence: 初步
 topics: [神经引擎, 量化, 解码, 内存和缓存, 引擎性能]
@@ -178,4 +178,4 @@ REF64_DIR=models/gemma-4-31B-it-ane-16k/eval .venv/bin/python eval/validate.py m
 
 ## 变更记录
 
-- 2026-12-03：首发，整合完整量化、推测解码、大块预填与预填功耗实测，并同步开源代码与 16K 模型权重。
+- 2026-11-27：首发，整合完整量化、推测解码、大块预填与预填功耗实测，并同步开源代码与 16K 模型权重。

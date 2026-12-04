@@ -1,8 +1,8 @@
 ---
 id: LN-0002
 title: "Running Gemma 4 31B Entirely on the Apple Neural Engine: 31% Faster Decode at Less Than Half the Energy"
-date: 2026-12-03
-updated: 2026-12-03
+date: 2026-11-27
+updated: 2026-11-27
 type: 对比评测
 confidence: 初步
 topics: [神经引擎, 量化, 解码, 内存和缓存, 引擎性能]
@@ -178,4 +178,4 @@ The full quantization and distillation chain (GPTQ → layer-wise distillation �
 
 ## Changelog
 
-- 2026-12-03: First version, combining quantization, speculative decoding, large-block prefill, and prefill power measurements alongside the open-source code and 16K model release.
+- 2026-11-27: First version, combining quantization, speculative decoding, large-block prefill, and prefill power measurements alongside the open-source code and 16K model release.
