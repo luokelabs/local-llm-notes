@@ -66,8 +66,12 @@ TOPICS = {
 }
 # Articles write topics in English (the values above); internal records keep the Chinese keys.
 ARTICLE_TOPICS = tuple(TOPICS.values())
-# Optional subtitle under the article title, one per language. Length limits in characters.
-SUBTITLE_MAX = {"zh": 30, "en": 80}
+# Length limits in characters, per language. The title stays short; the optional
+# subtitle under it carries the setup and the key numbers.
+LENGTH_MAX = {
+    "title": {"zh": 30, "en": 70},
+    "subtitle": {"zh": 70, "en": 160},
+}
 DATASET_CLASSES = ("public", "internal-eval-only", "real-user")
 
 RECORD_KEYS = (
@@ -694,10 +698,11 @@ class Checker:
             for key in ("title", "subtitle", "summary"):
                 if key in meta and (not isinstance(meta[key], str) or not meta[key].strip()):
                     self.add(rel, line_of(key), "%s must be a non-empty string" % key)
-            sub = meta.get("subtitle")
-            if isinstance(sub, str) and lang in SUBTITLE_MAX and len(sub.strip()) > SUBTITLE_MAX[lang]:
-                self.add(rel, line_of("subtitle"), "subtitle is %d characters; keep it to %d for .%s.md"
-                         % (len(sub.strip()), SUBTITLE_MAX[lang], lang))
+            for key, limits in LENGTH_MAX.items():
+                value = meta.get(key)
+                if isinstance(value, str) and lang in limits and len(value.strip()) > limits[lang]:
+                    self.add(rel, line_of(key), "%s is %d characters; keep it to %d for .%s.md"
+                             % (key, len(value.strip()), limits[lang], lang))
             for key, allowed in (("type", TYPES), ("category", CATEGORIES), ("confidence", CONFIDENCE)):
                 if key in meta and meta[key] not in allowed:
                     self.add(rel, line_of(key), "%s must be one of %s" % (key, " / ".join(allowed)))

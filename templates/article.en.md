@@ -1,7 +1,7 @@
 ---
 id: LN-NNNN                       # same id as the Chinese version; file articles/YYYY/MM/LN-NNNN-slug.en.md
-title: One line saying what we found
-subtitle: What the title leaves out, such as the setup or the key number  # optional, at most 80 characters
+title: One line saying what we found  # at most 70 characters
+subtitle: The line under the title, with the setup, the baseline and the key numbers  # optional, at most 160 characters, longer than the title
 date: YYYY-MM-DD                  # publication date, matching the YYYY/MM folder
 updated: YYYY-MM-DD               # date of the last change
 type: 测量                        # all fields except lang, title, subtitle and summary are identical to the zh version
