@@ -1,6 +1,6 @@
 ---
 id: LN-0004
-title: "Qwen4-35B-A3B vs Qwen3.6-35B-A3B"
+title: "Qwen4-35B-A3B vs Qwen3.6-35B-A3B on luoke-bench"
 subtitle: "M3 Ultra 256 GB, thinking off: 71% vs 65% across six task categories, regressions on meetings and process scans, 3.6× faster 256K prefill"
 date: 2026-12-04
 updated: 2026-12-04
