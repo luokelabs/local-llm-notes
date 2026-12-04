@@ -1,7 +1,7 @@
 ---
 id: LN-0003
-title: "Mistral Multimodal Embed 1B Can't Replace EmbeddingGemma 2"
-subtitle: "Six retrieval benchmarks on M2 16 GB: ~3× slower and ~2 GB heavier on text, behind on most images, ahead only on scanned Chinese PDFs (0.771 vs 0.317)"
+title: "Mistral Multimodal Embed 1B vs EmbeddingGemma 2"
+subtitle: "Six retrieval benchmarks on M2 16 GB: Mistral is behind and ~3× slower on text, behind on most images, ahead on scanned Chinese PDFs (0.771 vs 0.317)"
 date: 2026-12-04
 updated: 2026-12-04
 type: 对比评测
