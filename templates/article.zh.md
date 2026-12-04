@@ -1,7 +1,7 @@
 ---
 id: LN-NNNN                       # 中英文两版同一个编号；文件名 articles/YYYY/MM/LN-NNNN-英文短名.zh.md
-title: 一句话说清楚得到了什么
-subtitle: 补一句标题没说到的：对象、条件或关键的数  # 可选，30 字以内
+title: 一句话说清楚得到了什么          # 30 字以内
+subtitle: 标题下面那行：在什么机器上、和谁比、关键的数  # 可选，70 字以内，比标题长
 date: YYYY-MM-DD                  # 发布日期，和所在的 YYYY/MM 目录一致
 updated: YYYY-MM-DD               # 最后一次改动的日期
 type: 测量                        # 测量 / 对比评测 / 方法 / 复现 / 结论 / 推测

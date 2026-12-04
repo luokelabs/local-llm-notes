@@ -1,7 +1,7 @@
 ---
 id: LN-0001
-title: "Running Qwen3.5-9B at 148 tok/s on the Apple Neural Engine: M6 and M4 Benchmarks, Quality Alignment, and Porting"
-subtitle: "Quality matches BF16; long-context decode ~2.2× GPU at 72–80% less energy"
+title: "Running Qwen3.5-9B at 148 tok/s on the Apple Neural Engine"
+subtitle: "M6 and M4 Mac mini benchmarks: quality matches BF16, long-context decode about 2.2× the GPU at 72–80% less energy, and how we ported it across chip generations"
 date: 2026-12-04
 updated: 2026-12-04
 type: 对比评测
