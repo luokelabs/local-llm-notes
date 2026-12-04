@@ -1,11 +1,13 @@
 ---
 id: LN-0001
 title: 在 Apple 神经引擎（ANE）上把 Qwen3.5-9B 跑到 148 tok/s：M6 与 M4 实测、质量对齐与跨代移植
+subtitle: "质量追平 BF16，长上下文解码约为 GPU 的 2.2 倍"
 date: 2026-12-04
 updated: 2026-12-04
 type: 对比评测
+category: model-engineering
 confidence: 已证实
-topics: [神经引擎, 解码, 量化, 引擎性能, 内存和缓存]
+topics: [ANE, Decoding, Quantization, Engine performance, Memory and caching]
 models: [Qwen3.5-9B, Qwen3.5-9B-DFlash]
 hardware: [M6 32 GB, M4 24 GB]
 sources:

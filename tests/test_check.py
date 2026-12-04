@@ -65,8 +65,9 @@ title: 长提示词不再卡住正在出字的请求
 date: 2026-12-07
 updated: 2026-12-07
 type: 测量
+category: model-testing
 confidence: 已证实
-topics: [引擎性能, 并发]
+topics: [Engine performance, Concurrency]
 models: [Qwen3.5-9B-4bit]
 hardware: M3 Ultra 256 GB
 sources: [https://example.com/paper]
@@ -103,8 +104,9 @@ title: Long prompts no longer stall decoding
 date: 2026-12-07
 updated: 2026-12-07
 type: 测量
+category: model-testing
 confidence: {confidence}
-topics: [引擎性能, 并发]
+topics: [Engine performance, Concurrency]
 models: [Qwen3.5-9B-4bit]
 hardware: M3 Ultra 256 GB
 sources: [https://example.com/paper]
@@ -356,6 +358,46 @@ class PublicTests(PublicBase):
     def test_metadata_must_agree(self):
         self.article(confidence="初步")
         self.assertProblem("public", "confidence differs between zh and en")
+
+    def test_category_values(self):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "category: model-testing", "category: 模型实测")
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
+            "category: model-testing", "category: 模型实测")
+        self.article(zh=zh, en=en)
+        self.assertProblem("public", "category must be one of model-engineering / model-testing")
+
+    def test_category_required(self):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "category: model-testing\n", "")
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
+            "category: model-testing\n", "")
+        self.article(zh=zh, en=en)
+        self.assertProblem("public", "missing front-matter field 'category'")
+
+    def test_article_topics_are_english(self):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "[Engine performance, Concurrency]", "[引擎性能, 并发]")
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
+            "[Engine performance, Concurrency]", "[引擎性能, 并发]")
+        self.article(zh=zh, en=en)
+        self.assertProblem("public", "unknown topic '引擎性能'")
+
+    def subtitled(self, zh_sub, en_sub):
+        zh = ARTICLE_ZH.format(after="502", method="x", dataset="mail-synthetic").replace(
+            "lang: zh\n", "lang: zh\nsubtitle: %s\n" % zh_sub)
+        en = ARTICLE_EN.format(confidence="已证实", dataset="mail-synthetic").replace(
+            "lang: en\n", "lang: en\nsubtitle: %s\n" % en_sub)
+        self.article(zh=zh, en=en)
+
+    def test_subtitle_passes(self):
+        self.subtitled("M3 Ultra 上两轮实测", "Two rounds on an M3 Ultra")
+        self.assertClean("public")
+
+    def test_subtitle_too_long(self):
+        self.subtitled("长" * 31, "x" * 81)
+        self.assertProblem("public", "subtitle is 31 characters; keep it to 30")
+        self.assertProblem("public", "subtitle is 81 characters; keep it to 80")
 
     def test_table_numbers_must_agree(self):
         self.article(after="520")

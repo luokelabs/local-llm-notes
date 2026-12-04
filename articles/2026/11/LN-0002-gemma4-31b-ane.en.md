@@ -1,11 +1,13 @@
 ---
 id: LN-0002
 title: "Running Gemma 4 31B Entirely on the Apple Neural Engine: 31% Faster Decode at Less Than Half the Energy"
+subtitle: "GPU-level prefill at lower energy; quality slightly below 4.5-bit MLX"
 date: 2026-11-27
 updated: 2026-11-27
 type: 对比评测
+category: model-engineering
 confidence: 初步
-topics: [神经引擎, 量化, 解码, 内存和缓存, 引擎性能]
+topics: [ANE, Quantization, Decoding, Memory and caching, Engine performance]
 models: [gemma-4-31B-it-qat, gemma-4-31B-it-CoreAI-ANE, gemma-4-31B-it-qat-assistant-4bit, Qwen3.8-27B]
 hardware: M6 32 GB
 sources:
