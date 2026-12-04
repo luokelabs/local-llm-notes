@@ -16,9 +16,12 @@ sources:
   - https://huggingface.co/z-lab/Qwen3.5-9B-DFlash
 supersedes: []
 datasets: [cmmlu-335, mmlu-285, ifeval-64, humaneval-plus-32, zh-holdout-40, zh-writing-30]
+cover: ../../../assets/LN-0001/cover.svg
 lang: zh
 summary: 我们在 M6 与 M4 Mac mini 的 Apple 神经引擎上完整跑通了原版 Qwen3.5-9B（含推测解码、前缀缓存与流水线预填）：质量与 BF16 和 GPU 4-bit 持平的前提下，M6 长上下文解码约为 GPU + DFlash 的 2.2 倍、省电 72%–80%，M4 上长上下文和冷预填同样反超 GPU 且仅耗约五分之一电量。代码与预构建权重已全部开源。
 ---
+
+> 这是螺壳实验室的研究性发布：验证 9B 混合架构模型在 Apple 神经引擎（ANE）上的极限推理速度与跨代移植能力，不是螺壳产品中使用的模型。代码见 [luokelabs/qwen3.5-9b-ane](https://github.com/luokelabs/qwen3.5-9b-ane)，ANE 权重见 [Hugging Face](https://huggingface.co/luokelabs/Qwen3.5-9B-CoreAI-ANE)。
 
 ## 结论
 
